@@ -388,7 +388,7 @@ def cmd_mirror():
 # ── 新增：选股/策略/回测 ──────────────────────────────────
 
 def cmd_screen(master=None, filters=None, profile=False, top=20):
-    """选股筛选"""
+    """选股 + 策略推荐"""
     print_header("📊 选股筛选")
     f_list = None
     if filters:
@@ -413,8 +413,43 @@ def cmd_screen(master=None, filters=None, profile=False, top=20):
             print(f"    {i}. {C.BOLD}{s['code']}{C.RESET} {s['name']}: "
                   f"¥{s['price']} {c}{s.get('change_pct', 0):+.2f}%{C.RESET} "
                   f"PE={s.get('pe', '-')} [{filters_str}]")
+            reasons = s.get("match_reasons", [])
+            if reasons:
+                print(f"       └ {'; '.join(reasons)}")
     else:
         print(f"  {C.YELLOW}⚠ 未找到满足条件的股票{C.RESET}")
+
+    # 策略推荐
+    print()
+    if master:
+        strategy = generate_strategy("master_clone", {"master_name": master})
+        if strategy:
+            print(f"  {C.CYAN}📋 参考策略（{master} 克隆）:{C.RESET}")
+            print(f"    策略名: {strategy.get('name', master)}")
+            entry = strategy.get("entry_rules", {})
+            if entry:
+                print(f"    入场: {entry.get('type', '-')} | 止损: {strategy.get('exit_rules', {}).get('stop_loss_pct', '-')}%")
+            pos = strategy.get("position_sizing", {})
+            if pos:
+                print(f"    仓位: 单票 {pos.get('max_position_pct', '-')}% | 最多 {pos.get('max_positions', '-')} 只")
+            path = save_strategy(strategy)
+            print(f"    保存至: {path}")
+    elif p:
+        results = match_strategy_for_profile(p)
+        if results:
+            top = results[0]
+            s = top["strategy"]
+            print(f"  {C.CYAN}📋 为你推荐的策略:{C.RESET}")
+            print(f"    {C.BOLD}{s['name']}{C.RESET} — 匹配度 {C.GREEN}{top['score']}%{C.RESET}")
+            print(f"    {top['reason']}")
+            entry = s.get("entry_rules", {})
+            if entry:
+                print(f"    入场: {entry.get('type', '-')} | 止损: {s.get('exit_rules', {}).get('stop_loss_pct', '-')}%")
+            pos = s.get("position_sizing", {})
+            if pos:
+                print(f"    仓位: 单票 {pos.get('max_position_pct', '-')}% | 最多 {pos.get('max_positions', '-')} 只")
+            path = save_strategy(s)
+            print(f"    保存至: {path}")
 
 
 def cmd_strategy_list():
@@ -531,7 +566,7 @@ def interactive_menu():
         print(f"    {C.CYAN}6{C.RESET} · 成长曲线")
         print(f"    {C.CYAN}7{C.RESET} · 问卷覆盖")
         print(f"    {C.CYAN}8{C.RESET} · Demo 演示")
-        print(f"    {C.CYAN}9{C.RESET} · 选股筛选")
+        print(f"    {C.CYAN}9{C.RESET} · 选股 + 策略推荐")
         print(f"    {C.CYAN}10{C.RESET} · 策略定制")
         print(f"    {C.CYAN}11{C.RESET} · 回测验证")
         print(f"    {C.CYAN}0{C.RESET} · 退出")
@@ -566,8 +601,15 @@ def interactive_menu():
         elif choice == "8":
             cmd_demo()
         elif choice == "9":
-            master = input("  大师名称 (回车跳过): ").strip()
-            cmd_screen(master=master if master else None, top=10)
+            print(f"\n    {C.CYAN}a{C.RESET} · 基于我的画像选股")
+            print(f"    {C.CYAN}b{C.RESET} · 按大师风格选股")
+            sub = input("  选择 (默认 a): ").strip()
+            if sub == "b":
+                master = input("  大师名称: ").strip()
+                if master:
+                    cmd_screen(master=master, top=10)
+            else:
+                cmd_screen(profile=True, top=10)
         elif choice == "10":
             print(f"\n    {C.CYAN}a{C.RESET} · 策略模板列表")
             print(f"    {C.CYAN}b{C.RESET} · 大师克隆")

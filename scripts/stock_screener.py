@@ -244,6 +244,10 @@ def screen_stocks(filters=None, master_name=None, profile=None, top_n=20):
             # 必须满足所有筛选器
             if len(matched) == len(filters):
                 stock["match_filters"] = matched
+                stock["match_reasons"] = [
+                    FILTER_REGISTRY[f]["desc"] for f in matched
+                    if f in FILTER_REGISTRY
+                ]
                 stock["score"] = len(matched) * 10 + (100 - stock.get("change_pct", 0))
                 results.append(stock)
         except Exception:
