@@ -23,6 +23,7 @@ PROFILE_DIMENSIONS_PATH = os.path.join(DATA_DIR, "profile_dimensions.json")
 ASSETS_DIR = os.path.join(PROJECT_ROOT, "assets")
 RADAR_TEMPLATE_PATH = os.path.join(ASSETS_DIR, "profile_radar.html")
 REPORT_TEMPLATE_PATH = os.path.join(ASSETS_DIR, "report_template.html")
+BACKTEST_TEMPLATE_PATH = os.path.join(ASSETS_DIR, "backtest_report.html")
 MASTER_PROFILES_DIR = os.path.join(ASSETS_DIR, "master_profiles")
 
 # 项目内 demo 目录
@@ -40,13 +41,17 @@ RAW_DIR = os.path.join(USER_DATA_ROOT, "raw")
 MARKET_DATA_DIR = os.path.join(USER_DATA_ROOT, "market_data")
 ACCOUNTS_DIR = os.path.join(USER_DATA_ROOT, "master_backtest", "accounts")
 RELATIVITY_DIR = os.path.join(USER_DATA_ROOT, "master_backtest", "relativity")
+CACHE_DIR = os.path.join(USER_DATA_ROOT, "cache")
+OHLC_DIR = os.path.join(CACHE_DIR, "ohlc")
+STRATEGIES_DIR = os.path.join(USER_DATA_ROOT, "strategies")
 IDENTITY_FILE = os.path.join(USER_DATA_ROOT, "user_identity.json")
 SETTINGS_FILE = os.path.join(USER_DATA_ROOT, "settings.json")
 REMINDER_COUNTER_PATH = os.path.join(USER_DATA_ROOT, "reminder_counter.json")
 
 # 自动创建用户目录
 for _d in [USER_DATA_ROOT, PROFILE_DIR, REPORTS_DIR, RAW_DIR,
-           MARKET_DATA_DIR, ACCOUNTS_DIR, RELATIVITY_DIR, MASTERS_CUSTOM_DIR]:
+           MARKET_DATA_DIR, ACCOUNTS_DIR, RELATIVITY_DIR, MASTERS_CUSTOM_DIR,
+           CACHE_DIR, OHLC_DIR, STRATEGIES_DIR]:
     os.makedirs(_d, exist_ok=True)
 
 

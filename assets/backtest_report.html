@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>交易镜 · 回测报告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 20px; max-width: 960px; margin: 0 auto; }
+h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.subtitle { font-size: 13px; color: #8e8e93; margin-bottom: 20px; }
+.card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.card h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+
+/* 指标卡片 */
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.metric { text-align: center; padding: 12px 8px; background: #fafafa; border-radius: 10px; }
+.metric .value { font-size: 22px; font-weight: 700; }
+.metric .label { font-size: 11px; color: #8e8e93; margin-top: 4px; }
+.metric .value.positive { color: #34c759; }
+.metric .value.negative { color: #ff3b30; }
+.metric .value.neutral { color: #1677ff; }
+
+/* 月度热力图 */
+.heatmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 4px; }
+.heatmap-cell { padding: 8px 4px; border-radius: 6px; text-align: center; font-size: 11px; }
+.heatmap-cell .month { color: #6e6e73; font-size: 10px; }
+.heatmap-cell .ret { font-weight: 600; font-size: 12px; }
+.hm-pos { background: #EAF3DE; }
+.hm-pos .ret { color: #3B6D11; }
+.hm-neg { background: #FCEBEB; }
+.hm-neg .ret { color: #A32D2D; }
+.hm-zero { background: #f5f5f7; }
+.hm-zero .ret { color: #8e8e93; }
+
+/* 交易明细 */
+.trades-toggle { cursor: pointer; color: #1677ff; font-size: 13px; margin-bottom: 8px; }
+.trades-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.trades-table th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e5ea; color: #8e8e93; font-weight: 500; }
+.trades-table td { padding: 6px 8px; border-bottom: 1px solid #f5f5f7; }
+.trades-table .buy { color: #ff3b30; }
+.trades-table .sell { color: #34c759; }
+
+/* 策略摘要 */
+.strategy-summary { font-size: 13px; line-height: 1.8; color: #3a3a3c; }
+.strategy-summary .rule { padding: 4px 0; }
+.strategy-summary .rule::before { content: "· "; color: #1677ff; }
+
+/* 图表容器 */
+.chart-container { position: relative; height: 300px; margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<h1>📈 回测报告 · {{STRATEGY_NAME}}</h1>
+<div class="subtitle">{{PERIOD}} · 初始资金 ¥{{INITIAL_CASH}}</div>
+
+<!-- 核心指标 -->
+<div class="card">
+  <h2>核心指标</h2>
+  <div class="metrics">
+    <div class="metric">
+      <div class="value {{TOTAL_RETURN_CLASS}}">{{TOTAL_RETURN}}%</div>
+      <div class="label">总收益率</div>
+    </div>
+    <div class="metric">
+      <div class="value {{ANNUAL_RETURN_CLASS}}">{{ANNUAL_RETURN}}%</div>
+      <div class="label">年化收益</div>
+    </div>
+    <div class="metric">
+      <div class="value neutral">{{SHARPE_RATIO}}</div>
+      <div class="label">夏普比率</div>
+    </div>
+    <div class="metric">
+      <div class="value negative">{{MAX_DRAWDOWN}}%</div>
+      <div class="label">最大回撤</div>
+    </div>
+    <div class="metric">
+      <div class="value neutral">{{WIN_RATE}}%</div>
+      <div class="label">胜率</div>
+    </div>
+    <div class="metric">
+      <div class="value neutral">{{PROFIT_FACTOR}}</div>
+      <div class="label">盈亏比</div>
+    </div>
+    <div class="metric">
+      <div class="value neutral">{{TOTAL_TRADES}}</div>
+      <div class="label">交易次数</div>
+    </div>
+    <div class="metric">
+      <div class="value {{ALPHA_CLASS}}">{{ALPHA}}%</div>
+      <div class="label">Alpha</div>
+    </div>
+  </div>
+</div>
+
+<!-- 净值曲线 -->
+<div class="card">
+  <h2>净值曲线</h2>
+  <div class="chart-container">
+    <canvas id="equityChart"></canvas>
+  </div>
+</div>
+
+<!-- 月度收益 -->
+<div class="card">
+  <h2>月度收益</h2>
+  <div class="heatmap" id="monthlyHeatmap">{{MONTHLY_HEATMAP}}</div>
+</div>
+
+<!-- 策略配置 -->
+<div class="card">
+  <h2>策略配置</h2>
+  <div class="strategy-summary">{{STRATEGY_SUMMARY}}</div>
+</div>
+
+<!-- 交易明细 -->
+<div class="card">
+  <h2 style="cursor:pointer" onclick="document.getElementById('tradesBody').style.display=document.getElementById('tradesBody').style.display==='none'?'':'none'">
+    交易明细 ({{TOTAL_TRADES}} 笔) ▾
+  </h2>
+  <div id="tradesBody">
+    <table class="trades-table">
+      <thead><tr><th>日期</th><th>代码</th><th>方向</th><th>价格</th><th>数量</th><th>盈亏</th><th>持仓天数</th></tr></thead>
+      <tbody>{{TRADES_ROWS}}</tbody>
+    </table>
+  </div>
+</div>
+
+<div class="subtitle" style="text-align:center;margin-top:16px">
+  TradeMirror v3.0 · 生成时间 {{CREATED_AT}}
+</div>
+
+<script>
+// 净值曲线
+const equityData = {{EQUITY_DATA}};
+const benchmarkData = {{BENCHMARK_DATA}};
+
+if (typeof Chart !== 'undefined' && equityData.length > 0) {
+  const ctx = document.getElementById('equityChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: equityData.map(d => d.date),
+      datasets: [
+        {
+          label: '策略净值',
+          data: equityData.map(d => d.equity),
+          borderColor: '#1677ff',
+          backgroundColor: 'rgba(22,119,255,0.1)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 0,
+          borderWidth: 2,
+        },
+        {
+          label: '基准',
+          data: benchmarkData.length > 0 ? benchmarkData.map(d => d.equity) : [],
+          borderColor: '#8e8e93',
+          borderDash: [5, 5],
+          fill: false,
+          tension: 0.3,
+          pointRadius: 0,
+          borderWidth: 1,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { font: { size: 11 } } },
+        tooltip: { mode: 'index', intersect: false },
+      },
+      scales: {
+        x: { display: true, ticks: { maxTicksLimit: 10, font: { size: 10 } } },
+        y: { display: true, ticks: { font: { size: 10 } } },
+      },
+      interaction: { mode: 'nearest', axis: 'x', intersect: false },
+    }
+  });
+} else {
+  document.getElementById('equityChart').parentElement.innerHTML =
+    '<div style="text-align:center;padding:40px;color:#8e8e93">净值曲线数据不可用</div>';
+}
+</script>
+
+</body>
+</html>

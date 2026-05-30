@@ -296,6 +296,99 @@ def generate_radar_report(profile: dict, benchmark: dict = None,
     return template
 
 
+# ── 回测报告生成 ──────────────────────────────────────────
+
+def generate_backtest_report(result, output_path=None):
+    """生成回测结果的自包含 HTML 报告"""
+    from config import BACKTEST_TEMPLATE_PATH
+
+    template_path = BACKTEST_TEMPLATE_PATH
+    if not os.path.exists(template_path):
+        return None
+
+    with open(template_path) as f:
+        template = f.read()
+
+    d = result if isinstance(result, dict) else result.to_dict()
+
+    # 基本替换
+    template = template.replace("{{STRATEGY_NAME}}", d.get("strategy_name", "未知"))
+    template = template.replace("{{PERIOD}}", d.get("period", ""))
+    template = template.replace("{{INITIAL_CASH}}", f"{d.get('initial_cash', 100000):,.0f}")
+    template = template.replace("{{CREATED_AT}}", datetime.now().strftime("%Y-%m-%d %H:%M"))
+
+    # 指标
+    total_ret = d.get("total_return", 0)
+    annual_ret = d.get("annual_return", 0)
+    alpha = d.get("alpha", 0)
+
+    def _ret_class(v):
+        return "positive" if v > 0 else "negative" if v < 0 else "neutral"
+
+    template = template.replace("{{TOTAL_RETURN}}", f"{total_ret:+.2f}")
+    template = template.replace("{{TOTAL_RETURN_CLASS}}", _ret_class(total_ret))
+    template = template.replace("{{ANNUAL_RETURN}}", f"{annual_ret:+.2f}")
+    template = template.replace("{{ANNUAL_RETURN_CLASS}}", _ret_class(annual_ret))
+    template = template.replace("{{SHARPE_RATIO}}", f"{d.get('sharpe_ratio', 0):.2f}")
+    template = template.replace("{{MAX_DRAWDOWN}}", f"{d.get('max_drawdown', 0):.2f}")
+    template = template.replace("{{WIN_RATE}}", f"{d.get('win_rate', 0):.1f}")
+    template = template.replace("{{PROFIT_FACTOR}}", f"{d.get('profit_factor', 0):.2f}")
+    template = template.replace("{{TOTAL_TRADES}}", str(d.get("total_trades", 0)))
+    template = template.replace("{{ALPHA}}", f"{alpha:+.2f}")
+    template = template.replace("{{ALPHA_CLASS}}", _ret_class(alpha))
+
+    # 净值曲线数据
+    equity_curve = d.get("equity_curve", [])
+    template = template.replace("{{EQUITY_DATA}}", json.dumps(equity_curve, ensure_ascii=False))
+    template = template.replace("{{BENCHMARK_DATA}}", "[]")  # 基准数据暂为空
+
+    # 月度收益热力图
+    monthly = d.get("monthly_returns", {})
+    heatmap_html = ""
+    for month, ret in monthly.items():
+        cls = "hm-pos" if ret > 0 else "hm-neg" if ret < 0 else "hm-zero"
+        heatmap_html += f'<div class="heatmap-cell {cls}"><div class="month">{month}</div><div class="ret">{ret:+.1f}%</div></div>'
+    template = template.replace("{{MONTHLY_HEATMAP}}", heatmap_html)
+
+    # 策略摘要
+    strategy = d.get("strategy_name", "")
+    summary_html = ""
+    entry_rules = d.get("entry", [])
+    exit_rules = d.get("exit", [])
+    for r in entry_rules:
+        summary_html += f'<div class="rule">入场: {r.get("indicator", "")} {r.get("condition", "")}</div>'
+    for r in exit_rules:
+        summary_html += f'<div class="rule">出场: {r.get("indicator", "")} {r.get("condition", "")}</div>'
+    if not summary_html:
+        summary_html = '<div class="rule">策略配置信息不可用</div>'
+    template = template.replace("{{STRATEGY_SUMMARY}}", summary_html)
+
+    # 交易明细
+    trades = d.get("trades", [])
+    sell_trades = [t for t in trades if t.get("action") == "sell"]
+    rows_html = ""
+    for t in sell_trades[-50:]:  # 最多显示 50 笔
+        pnl = t.get("pnl", 0)
+        pnl_cls = "positive" if pnl > 0 else "negative"
+        rows_html += f'''<tr>
+  <td>{t.get("date","")}</td>
+  <td>{t.get("symbol","")}</td>
+  <td class="sell">卖出</td>
+  <td>¥{t.get("price",0):.2f}</td>
+  <td>{t.get("qty",0)}</td>
+  <td class="{pnl_cls}">¥{pnl:+.0f}</td>
+  <td>{t.get("hold_days","-")}</td>
+</tr>'''
+    template = template.replace("{{TRADES_ROWS}}", rows_html)
+
+    if output_path:
+        os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+        with open(output_path, "w") as f:
+            f.write(template)
+        return output_path
+    return template
+
+
 # ── CLI ──────────────────────────────────────────────────────
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@
 
 ## 一句话
 
-**不是帮你赚钱的 AI，是帮你认识自己的 AI。** 24 维数据驱动交易人格画像 × 多模态数据融合 × Agent 自主闭环。
+**不是帮你赚钱的 AI，是帮你认识自己的 AI。** 24 维画像 × 27 位大师 × 选股 × 策略定制 × 回测验证。
 
 ---
 
@@ -15,6 +15,7 @@
 ### 前置条件
 - Python 3.8+
 - WorkBuddy 已安装
+- `pip install akshare pandas`（行情数据，可选）
 
 ### 第 1 步：安装 Skill
 
@@ -44,6 +45,25 @@ python3 run_pipeline.py --mode demo
 
 Agent 自动识别意图并调用对应引擎。
 
+### 新增：选股/策略/回测
+
+```bash
+# 选股：按大师风格筛选
+python3 trade_mirror.py screen --master 巴菲特 --top 20
+
+# 策略：大师克隆
+python3 trade_mirror.py strategy clone 炒股养家
+
+# 策略：画像匹配推荐
+python3 trade_mirror.py strategy match
+
+# 回测：Demo 快速验证
+python3 trade_mirror.py backtest --demo --template turtle
+
+# 回测：真实行情
+python3 trade_mirror.py backtest strategy.json --start 2024-01-01
+```
+
 ---
 
 ## 核心功能
@@ -57,9 +77,12 @@ Agent 自动识别意图并调用对应引擎。
 | 5 | 停手信号 | "退潮期你的风格胜率仅 18%，建议休息" |
 | 6 | 行为回测热力图 | 5 种市场下"你这个人"的历史成绩单 |
 | 7 | 27 位大师对标 | 你 vs 炒股养家/巴菲特/徐翔，场景级对比 |
-| 8 | 智能问卷 | 150 题库储备，数据已覆盖自动跳过，只问不知道的 |
+| 8 | 智能问卷 | 169 题库储备，数据已覆盖自动跳过，只问不知道的 |
 | 9 | 数据脱敏 | 三级隐私保护，社区蒸馏时只上传行为模式 |
 | 10 | 成长追踪 | 月度画像对比 + 大师之路等级 |
+| 11 | 选股筛选 | 技术指标 + 基本面 + 大师风格三维筛选 |
+| 12 | 策略定制 | 模板改参 / 大师克隆 / 画像匹配 三种模式 |
+| 13 | 回测验证 | 真实行情回测，收益/夏普/最大回撤/胜率 |
 
 ---
 
@@ -69,23 +92,30 @@ Agent 自动识别意图并调用对应引擎。
 trade-mirror/
   SKILL.md                 ← Agent 大脑（WorkBuddy 读取入口）
   scripts/
+    trade_mirror.py        ← CLI 统一入口（交互式 + 命令行）
     run_pipeline.py        ← 一键跑通 5 步流水线
     profile_engine.py      ← 24 维画像引擎（含数据脱敏）
     market_matcher.py      ← 市场风格匹配 + 行为回测 + 停手信号
     master_benchmark.py    ← 27 位大师对标引擎
     drawdown_analyzer.py   ← 回撤行为分析
     survey_engine.py       ← 智能问卷引擎
+    data_fetcher.py        ← akshare 行情获取 + 缓存
+    stock_screener.py      ← 选股引擎（技术/基本面/大师风格）
+    strategy_engine.py     ← 策略引擎（模板/大师克隆/画像匹配）
+    backtest_engine.py     ← 回测引擎（事件驱动 + 绩效指标）
+    report_gen.py          ← 可视化报告生成器
     parse_broker.py        ← 券商交割单 CSV/Excel 解析
-    auto_sync.py           ← QQ 邮箱自动同步
   data/
     profile_dimensions.json ← 24 维度定义
-    question_bank.json      ← 150+ 题完整题库
+    question_bank.json      ← 169 题完整题库
+    strategy_templates.json ← 6 个预设策略模板
     masters/preset/         ← 27 位大师 JSON
   demo/
     demo_trades.json        ← 217 笔模拟数据（开箱验证用）
     demo_chat.json          ← 38 条模拟聊天记录
   assets/
-    profile_radar.html      ← HTML 报告模板
+    profile_radar.html      ← 画像报告模板
+    backtest_report.html    ← 回测报告模板
   references/
     Agent架构对比研究.md    ← Agent 架构参考
 ```

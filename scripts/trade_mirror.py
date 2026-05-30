@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-交易镜 · CLI 统一入口 v2.4
+交易镜 · CLI 统一入口 v3.0
 TradeMirror CLI — 交互式菜单 + 命令行模式
 
 Usage:
     python trade_mirror.py              # 交互式菜单
     python trade_mirror.py --demo       # 一键 demo 全链路
     python trade_mirror.py analyze trades.json
-    python trade_mirror.py report trades.json
+    python trade_mirror.py screen --master 巴菲特
+    python trade_mirror.py strategy clone 巴菲特
+    python trade_mirror.py backtest strategy.json --demo
 """
 
 import json
@@ -37,6 +39,12 @@ from user_identity import (
 )
 from survey_engine import analyze_data_coverage, generate_survey_plan
 from report_gen import generate_radar_report
+from strategy_engine import (
+    generate_strategy, list_templates, describe_strategy,
+    save_strategy, load_strategy, match_strategy_for_profile,
+)
+from backtest_engine import BacktestEngine, run_demo_backtest, _print_result as print_backtest_result
+from stock_screener import screen_stocks, FILTER_REGISTRY
 
 
 # ── ANSI 工具 ──────────────────────────────────────────
@@ -44,8 +52,8 @@ from report_gen import generate_radar_report
 def banner():
     print(f"""
 {C.BOLD}{C.BLUE}╔══════════════════════════════════════════════════╗
-║         🪞 交易镜 TradeMirror v2.4              ║
-║         AI 个人交易教练 · 24 维画像引擎          ║
+║         🪞 交易镜 TradeMirror v3.0              ║
+║         AI 交易教练 · 画像 × 选股 × 策略 × 回测  ║
 ╚══════════════════════════════════════════════════╝{C.RESET}
 """)
 
@@ -370,6 +378,125 @@ def cmd_mirror():
         print(f"    {icon} {a['scene']}: 你→{a['you_did']} | 镜子→{a['mirror_would']}")
 
 
+# ── 新增：选股/策略/回测 ──────────────────────────────────
+
+def cmd_screen(master=None, filters=None, profile=False, top=20):
+    """选股筛选"""
+    print_header("📊 选股筛选")
+    f_list = None
+    if filters:
+        f_list = [(f, None) for f in filters]
+    p = None
+    if profile:
+        profile_path = os.path.join(PROFILE_DIR, "profile.json")
+        if os.path.exists(profile_path):
+            with open(profile_path) as f:
+                p = json.load(f)
+        else:
+            print(f"  {C.YELLOW}⚠ 未找到画像，请先运行分析{C.RESET}")
+            return
+
+    results = screen_stocks(filters=f_list, master_name=master, profile=p, top_n=top)
+    if results:
+        print(f"\n  {C.BOLD}📊 选股结果 ({len(results)} 只){C.RESET}\n")
+        for i, s in enumerate(results, 1):
+            c = C.GREEN if s.get("change_pct", 0) > 0 else C.RED
+            filters_str = ", ".join(s.get("match_filters", []))
+            print(f"    {i}. {C.BOLD}{s['code']}{C.RESET} {s['name']}: "
+                  f"¥{s['price']} {c}{s.get('change_pct', 0):+.2f}%{C.RESET} "
+                  f"PE={s.get('pe', '-')} [{filters_str}]")
+    else:
+        print(f"  {C.YELLOW}⚠ 未找到满足条件的股票{C.RESET}")
+
+
+def cmd_strategy_list():
+    """列出策略模板"""
+    templates = list_templates()
+    print_header(f"📋 策略模板库 ({len(templates)} 个)")
+    for t in templates:
+        print(f"  {C.CYAN}{t['key']}{C.RESET} — {t['name']} ({t['difficulty']})")
+        print(f"    {t['description']}")
+        print(f"    最佳: {t['best_market']} | 最差: {t['worst_market']}")
+        print()
+
+
+def cmd_strategy_template(name):
+    """基于模板生成策略"""
+    strategy = generate_strategy("template", {"name": name})
+    if strategy:
+        print_header(f"📋 策略生成 · {name}")
+        print(describe_strategy(strategy))
+        path = save_strategy(strategy)
+        print(f"\n  {C.GREEN}✓{C.RESET} 策略已保存: {path}")
+
+
+def cmd_strategy_clone(master):
+    """大师克隆策略"""
+    strategy = generate_strategy("master_clone", {"master_name": master})
+    if strategy:
+        print_header(f"⚔️ 大师克隆 · {master}")
+        print(describe_strategy(strategy))
+        path = save_strategy(strategy)
+        print(f"\n  {C.GREEN}✓{C.RESET} 策略已保存: {path}")
+
+
+def cmd_strategy_match():
+    """画像匹配推荐"""
+    results = match_strategy_for_profile()
+    if results:
+        print_header(f"🎯 为你推荐的策略 (Top {len(results)})")
+        for i, r in enumerate(results, 1):
+            s = r["strategy"]
+            print(f"  {C.BOLD}#{i}{C.RESET} {s['name']} — 匹配度 {C.GREEN}{r['score']}%{C.RESET}")
+            print(f"     {r['reason']}")
+            path = save_strategy(s)
+            print(f"     保存至: {path}")
+            print()
+
+
+def cmd_backtest(strategy_path=None, template=None, master=None,
+                 demo=False, start="2024-01-01", end=None, symbols=None, cash=100000):
+    """回测验证"""
+    # 确定策略
+    strategy = None
+    if strategy_path:
+        strategy = load_strategy(strategy_path)
+    elif template:
+        strategy = generate_strategy("template", {"name": template})
+    elif master:
+        strategy = generate_strategy("master_clone", {"master_name": master})
+
+    if not strategy:
+        print(f"  {C.RED}✗ 请指定策略文件、模板或大师{C.RESET}")
+        return
+
+    sym_list = symbols.split(",") if symbols else None
+
+    print_header(f"📈 回测 · {strategy.get('name', '未知')}")
+
+    if demo:
+        print(f"  {C.CYAN}Demo 模式 · 模拟数据{C.RESET}")
+        result = run_demo_backtest(strategy, sym_list)
+    else:
+        from data_fetcher import fetch_daily, fetch_index
+        if not sym_list:
+            sym_list = ["600519", "000858", "601318", "600036", "300750"]
+        data = {}
+        for sym in sym_list:
+            data[sym] = fetch_daily(sym, start, end)
+        benchmark = fetch_index("000001", start, end)
+        engine = BacktestEngine(strategy, cash, sym_list)
+        result = engine.run(data, benchmark)
+
+    print_backtest_result(result)
+
+    # 保存
+    output_path = os.path.join(REPORTS_DIR, f"backtest_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json")
+    with open(output_path, "w") as f:
+        json.dump(result.to_dict(), f, ensure_ascii=False, indent=2)
+    print(f"  {C.GREEN}✓{C.RESET} 结果已保存: {output_path}")
+
+
 # ── 交互式菜单 ────────────────────────────────────────
 
 def interactive_menu():
@@ -384,6 +511,9 @@ def interactive_menu():
         print(f"    {C.CYAN}6{C.RESET} · 成长曲线")
         print(f"    {C.CYAN}7{C.RESET} · 问卷覆盖")
         print(f"    {C.CYAN}8{C.RESET} · Demo 演示")
+        print(f"    {C.CYAN}9{C.RESET} · 选股筛选")
+        print(f"    {C.CYAN}10{C.RESET} · 策略定制")
+        print(f"    {C.CYAN}11{C.RESET} · 回测验证")
         print(f"    {C.CYAN}0{C.RESET} · 退出")
         print()
 
@@ -415,6 +545,33 @@ def interactive_menu():
             cmd_survey()
         elif choice == "8":
             cmd_demo()
+        elif choice == "9":
+            master = input("  大师名称 (回车跳过): ").strip()
+            cmd_screen(master=master if master else None, top=10)
+        elif choice == "10":
+            print(f"\n    {C.CYAN}a{C.RESET} · 策略模板列表")
+            print(f"    {C.CYAN}b{C.RESET} · 大师克隆")
+            print(f"    {C.CYAN}c{C.RESET} · 画像智能匹配")
+            sub = input("  选择: ").strip()
+            if sub == "a":
+                cmd_strategy_list()
+            elif sub == "b":
+                name = input("  大师名称: ").strip()
+                if name:
+                    cmd_strategy_clone(name)
+            elif sub == "c":
+                cmd_strategy_match()
+        elif choice == "11":
+            print(f"\n    {C.CYAN}a{C.RESET} · Demo 回测 (模板)")
+            print(f"    {C.CYAN}b{C.RESET} · 大师克隆回测")
+            sub = input("  选择: ").strip()
+            if sub == "a":
+                tmpl = input("  模板名 (回车默认 turtle): ").strip()
+                cmd_backtest(template=tmpl or "turtle", demo=True)
+            elif sub == "b":
+                name = input("  大师名称: ").strip()
+                if name:
+                    cmd_backtest(master=name, demo=True)
         elif choice == "0":
             print(f"\n  {C.GREEN}再见！{C.RESET}")
             break
@@ -453,7 +610,7 @@ def main():
 """,
     )
 
-    parser.add_argument('--version', action='version', version='TradeMirror v2.4')
+    parser.add_argument('--version', action='version', version='TradeMirror v3.0')
     sub = parser.add_subparsers(dest="command")
 
     # demo
@@ -493,12 +650,42 @@ def main():
     p_report.add_argument("trades", help="交割单 JSON 路径")
     p_report.add_argument("--chat", help="聊天分析 JSON 路径")
 
+    # screen
+    p_screen = sub.add_parser("screen", help="选股筛选")
+    p_screen.add_argument("--master", help="按大师风格选股")
+    p_screen.add_argument("--filter", action="append", help="筛选器名称")
+    p_screen.add_argument("--profile", action="store_true", help="基于画像选股")
+    p_screen.add_argument("--top", type=int, default=20, help="返回数量")
+
+    # strategy
+    p_strategy = sub.add_parser("strategy", help="策略定制")
+    p_strategy_sub = p_strategy.add_subparsers(dest="strategy_cmd")
+    p_strategy_sub.add_parser("list", help="列出所有模板")
+    p_tmpl = p_strategy_sub.add_parser("template", help="基于模板生成")
+    p_tmpl.add_argument("name", help="模板名称")
+    p_clone = p_strategy_sub.add_parser("clone", help="大师克隆")
+    p_clone.add_argument("master", help="大师名称")
+    p_strategy_sub.add_parser("match", help="画像匹配推荐")
+
+    # backtest
+    p_bt = sub.add_parser("backtest", help="回测验证")
+    p_bt.add_argument("strategy", nargs="?", help="策略 JSON 路径")
+    p_bt.add_argument("--demo", action="store_true", help="Demo 模式")
+    p_bt.add_argument("--template", help="使用模板")
+    p_bt.add_argument("--master", help="大师克隆")
+    p_bt.add_argument("--start", default="2024-01-01", help="开始日期")
+    p_bt.add_argument("--end", default=None, help="结束日期")
+    p_bt.add_argument("--symbols", help="股票代码列表")
+    p_bt.add_argument("--cash", type=float, default=100000, help="初始资金")
+
     # --demo flag
     parser.add_argument("--demo", action="store_true", help="一键 demo 全链路")
 
     args = parser.parse_args()
 
-    if args.demo or args.command == "demo":
+    if args.command == "demo":
+        cmd_demo()
+    elif args.demo and not args.command:
         cmd_demo()
     elif args.command == "analyze":
         cmd_analyze(args.trades, args.chat, args.output)
@@ -518,6 +705,25 @@ def main():
         cmd_survey()
     elif args.command == "report":
         cmd_report(args.trades, args.chat)
+    elif args.command == "screen":
+        cmd_screen(master=args.master, filters=args.filter, profile=args.profile, top=args.top)
+    elif args.command == "strategy":
+        if args.strategy_cmd == "list":
+            cmd_strategy_list()
+        elif args.strategy_cmd == "template":
+            cmd_strategy_template(args.name)
+        elif args.strategy_cmd == "clone":
+            cmd_strategy_clone(args.master)
+        elif args.strategy_cmd == "match":
+            cmd_strategy_match()
+        else:
+            cmd_strategy_list()
+    elif args.command == "backtest":
+        cmd_backtest(
+            strategy_path=args.strategy, template=args.template,
+            master=args.master, demo=args.demo, start=args.start,
+            end=args.end, symbols=args.symbols, cash=args.cash,
+        )
     else:
         interactive_menu()
 

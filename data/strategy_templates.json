@@ -1,0 +1,121 @@
+{
+  "templates": {
+    "ma_crossover": {
+      "name": "均线交叉",
+      "description": "MA5/MA20 金叉买入，死叉卖出。经典趋势跟踪策略",
+      "difficulty": "入门",
+      "timeframe": "daily",
+      "entry": [
+        {"indicator": "ma", "params": {"short": 5, "long": 20}, "condition": "golden_cross"}
+      ],
+      "exit": [
+        {"indicator": "ma", "params": {"period": 20}, "condition": "death_cross"}
+      ],
+      "position": {"type": "fixed_pct", "pct": 20, "max_positions": 5},
+      "stop_loss": {"type": "fixed", "pct": 8},
+      "take_profit": {"type": "fixed", "pct": 15},
+      "risk_reward": "1:2",
+      "best_market": "动量轮动市",
+      "worst_market": "震荡横盘市"
+    },
+    "turtle": {
+      "name": "海龟系统",
+      "description": "20日突破入场，10日突破出场。经典趋势跟踪系统",
+      "difficulty": "进阶",
+      "timeframe": "daily",
+      "entry": [
+        {"indicator": "breakout", "params": {"days": 20}, "condition": "above"}
+      ],
+      "exit": [
+        {"indicator": "breakout", "params": {"days": 10}, "condition": "death_cross"},
+        {"indicator": "trailing_stop", "params": {"pct": 6}, "condition": "below"}
+      ],
+      "position": {"type": "fixed_pct", "pct": 15, "max_positions": 6},
+      "stop_loss": {"type": "trailing", "pct": 6},
+      "take_profit": {"type": "trailing", "pct": 0},
+      "risk_reward": "趋势跟随",
+      "best_market": "动量轮动市",
+      "worst_market": "震荡横盘市"
+    },
+    "rsi_reversal": {
+      "name": "RSI 反转",
+      "description": "RSI<30 超卖买入，RSI>70 超买卖出。逆向策略",
+      "difficulty": "入门",
+      "timeframe": "daily",
+      "entry": [
+        {"indicator": "rsi", "params": {"period": 14, "threshold": 30}, "condition": "oversold"},
+        {"indicator": "ma", "params": {"short": 5, "long": 60}, "condition": "above"}
+      ],
+      "exit": [
+        {"indicator": "rsi", "params": {"period": 14, "threshold": 70}, "condition": "overbought"},
+        {"indicator": "stop_loss", "params": {"pct": 5}, "condition": "below"}
+      ],
+      "position": {"type": "fixed_pct", "pct": 20, "max_positions": 5},
+      "stop_loss": {"type": "fixed", "pct": 5},
+      "take_profit": {"type": "fixed", "pct": 10},
+      "risk_reward": "1:2",
+      "best_market": "震荡横盘市",
+      "worst_market": "退潮防御市"
+    },
+    "momentum": {
+      "name": "动量策略",
+      "description": "放量突破20日新高买入，跌破10日均线卖出",
+      "difficulty": "进阶",
+      "timeframe": "daily",
+      "entry": [
+        {"indicator": "breakout", "params": {"days": 20}, "condition": "above"},
+        {"indicator": "volume", "params": {"ratio": 1.5, "period": 20}, "condition": "above"}
+      ],
+      "exit": [
+        {"indicator": "ma", "params": {"period": 10}, "condition": "death_cross"},
+        {"indicator": "stop_loss", "params": {"pct": 7}, "condition": "below"}
+      ],
+      "position": {"type": "fixed_pct", "pct": 20, "max_positions": 5},
+      "stop_loss": {"type": "fixed", "pct": 7},
+      "take_profit": {"type": "fixed", "pct": 20},
+      "risk_reward": "1:3",
+      "best_market": "动量轮动市",
+      "worst_market": "退潮防御市"
+    },
+    "value_dip": {
+      "name": "价值低吸",
+      "description": "从高点回调15%+均线多头排列时买入，趋势破坏时卖出",
+      "difficulty": "进阶",
+      "timeframe": "daily",
+      "entry": [
+        {"indicator": "pullback", "params": {"pct": 15, "lookback": 60}, "condition": "above"},
+        {"indicator": "ma", "params": {"short": 20, "long": 60}, "condition": "above"}
+      ],
+      "exit": [
+        {"indicator": "ma", "params": {"period": 60}, "condition": "death_cross"},
+        {"indicator": "stop_loss", "params": {"pct": 10}, "condition": "below"}
+      ],
+      "position": {"type": "fixed_pct", "pct": 25, "max_positions": 4},
+      "stop_loss": {"type": "fixed", "pct": 10},
+      "take_profit": {"type": "fixed", "pct": 25},
+      "risk_reward": "1:2.5",
+      "best_market": "价值回归市",
+      "worst_market": "退潮防御市"
+    },
+    "breakout_volume": {
+      "name": "放量突破",
+      "description": "突破20日新高+成交量放大1.5倍买入，缩量跌破支撑卖出",
+      "difficulty": "入门",
+      "timeframe": "daily",
+      "entry": [
+        {"indicator": "breakout", "params": {"days": 20}, "condition": "above"},
+        {"indicator": "volume", "params": {"ratio": 1.5, "period": 20}, "condition": "above"}
+      ],
+      "exit": [
+        {"indicator": "ma", "params": {"period": 10}, "condition": "death_cross"},
+        {"indicator": "stop_loss", "params": {"pct": 6}, "condition": "below"}
+      ],
+      "position": {"type": "fixed_pct", "pct": 20, "max_positions": 5},
+      "stop_loss": {"type": "fixed", "pct": 6},
+      "take_profit": {"type": "fixed", "pct": 15},
+      "risk_reward": "1:2.5",
+      "best_market": "题材炒作市",
+      "worst_market": "退潮防御市"
+    }
+  }
+}
