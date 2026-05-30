@@ -12,7 +12,6 @@ import os
 import sys
 import json
 import math
-import random
 from datetime import datetime, timedelta
 from dataclasses import dataclass, field, asdict
 
@@ -20,7 +19,7 @@ import pandas as pd
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
-from config import REPORTS_DIR, C
+from config import REPORTS_DIR, DEFAULT_SYMBOLS, DEFAULT_SYMBOLS_EXTENDED, C
 from data_fetcher import fetch_daily, fetch_index, _generate_demo_daily
 
 
@@ -95,6 +94,11 @@ class BacktestEngine:
         if not all_dates:
             return BacktestResult(strategy_name=self.strategy.get("name", "未知"))
 
+        # 预构建每只股票的 date→row_index 映射
+        self._date_to_idx = {}
+        for sym, df in data.items():
+            self._date_to_idx[sym] = {row["date"]: i for i, row in df.iterrows()}
+
         # 按日期迭代
         for i, date in enumerate(all_dates):
             self._bar_idx = i
@@ -117,10 +121,12 @@ class BacktestEngine:
         for sym in list(self.positions.keys()):
             if sym in data:
                 df = data[sym]
-                row = df[df["date"] == date]
-                if not row.empty:
-                    if self._check_exit(sym, row.iloc[0], df, idx):
-                        sell_signals.append(sym)
+                sym_idx = self._date_to_idx.get(sym, {}).get(date)
+                if sym_idx is not None:
+                    row = df.loc[[sym_idx]]
+                    if not row.empty:
+                        if self._check_exit(sym, row.iloc[0], df, sym_idx):
+                            sell_signals.append(sym)
 
         # 执行卖出
         for sym in sell_signals:
@@ -132,10 +138,12 @@ class BacktestEngine:
             for sym, df in data.items():
                 if sym in self.positions:
                     continue
-                row = df[df["date"] == date]
-                if not row.empty:
-                    if self._check_entry(sym, row.iloc[0], df, idx):
-                        buy_signals.append(sym)
+                sym_idx = self._date_to_idx.get(sym, {}).get(date)
+                if sym_idx is not None:
+                    row = df.loc[[sym_idx]]
+                    if not row.empty:
+                        if self._check_entry(sym, row.iloc[0], df, sym_idx):
+                            buy_signals.append(sym)
 
             # 按信号顺序买入（限制仓位）
             for sym in buy_signals:
@@ -338,12 +346,11 @@ class BacktestEngine:
 
     def _buy(self, symbol, date, data):
         """执行买入"""
-        bar = data[symbol]
-        row = bar[bar["date"] == date]
-        if row.empty:
+        sym_idx = self._date_to_idx.get(symbol, {}).get(date)
+        if sym_idx is None:
             return
-
-        price = row.iloc[0]["close"]
+        df = data[symbol]
+        price = df.loc[sym_idx, "close"]
         price_with_slippage = price * (1 + self.SLIPPAGE)
 
         # 计算仓位
@@ -387,13 +394,13 @@ class BacktestEngine:
         if symbol not in self.positions:
             return
 
-        pos = self.positions[symbol]
-        bar = data[symbol]
-        row = bar[bar["date"] == date]
-        if row.empty:
+        sym_idx = self._date_to_idx.get(symbol, {}).get(date)
+        if sym_idx is None:
             return
 
-        price = row.iloc[0]["close"]
+        pos = self.positions[symbol]
+        df = data[symbol]
+        price = df.loc[sym_idx, "close"]
         price_with_slippage = price * (1 - self.SLIPPAGE)
 
         revenue = pos["qty"] * price_with_slippage
@@ -425,10 +432,10 @@ class BacktestEngine:
         position_value = 0
         for sym, pos in self.positions.items():
             if sym in data:
-                df = data[sym]
-                row = df[df["date"] == date]
-                if not row.empty:
-                    position_value += pos["qty"] * row.iloc[0]["close"]
+                sym_idx = self._date_to_idx.get(sym, {}).get(date)
+                if sym_idx is not None:
+                    df = data[sym]
+                    position_value += pos["qty"] * df.loc[sym_idx, "close"]
 
         total = self.cash + position_value
         self.equity_curve.append({
@@ -531,8 +538,7 @@ class BacktestEngine:
 def run_demo_backtest(strategy, symbols=None, days=250):
     """使用模拟数据快速回测"""
     if symbols is None:
-        symbols = ["600519", "000858", "601318", "600036", "300750",
-                   "000725", "601012", "600900", "002594", "601899"]
+        symbols = DEFAULT_SYMBOLS_EXTENDED
 
     # 生成模拟数据
     data = {}
@@ -583,7 +589,7 @@ def main():
     else:
         print(f"  {C.CYAN}📊 真实数据回测{C.RESET}")
         if not symbols:
-            symbols = ["600519", "000858", "601318", "600036", "300750"]
+            symbols = DEFAULT_SYMBOLS
         data = {}
         for sym in symbols:
             data[sym] = fetch_daily(sym, args.start, args.end)

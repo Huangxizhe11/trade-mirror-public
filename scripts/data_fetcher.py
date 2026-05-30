@@ -14,12 +14,12 @@ import os
 import sys
 import json
 import random
-from datetime import datetime, timedelta
+from datetime import datetime
 
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
-from config import OHLC_DIR, CACHE_DIR, C
+from config import OHLC_DIR, CACHE_DIR, DEMO_STOCKS, C
 
 # ── akshare 可用性检测 ─────────────────────────────────────
 
@@ -218,13 +218,7 @@ def _fetch_stock_list_akshare():
 def _generate_demo_daily(symbol, days=120, base_price=None):
     """生成模拟日线数据（随机游走）"""
     if base_price is None:
-        # 根据股票代码给一个合理的基准价格
-        price_map = {
-            "600519": 1500, "000858": 130, "601318": 48, "600036": 35,
-            "600276": 45, "000725": 4.5, "601012": 18, "300750": 200,
-            "600900": 28, "002594": 250, "601899": 15, "600030": 20,
-            "000001": 11, "601398": 5, "600887": 28,
-        }
+        price_map = {s[0]: s[2] for s in DEMO_STOCKS}
         base_price = price_map.get(symbol, 30 + random.random() * 100)
 
     dates = pd.bdate_range(end=datetime.now(), periods=days)
@@ -233,12 +227,16 @@ def _generate_demo_daily(symbol, days=120, base_price=None):
         change = random.gauss(0, 0.02) * prices[-1]
         prices.append(max(0.5, prices[-1] + change))
 
+    opens = [p * (1 + random.uniform(-0.01, 0.01)) for p in prices]
+    closes = prices
+    highs = [max(o, c) * (1 + abs(random.gauss(0, 0.015))) for o, c in zip(opens, closes)]
+    lows = [min(o, c) * (1 - abs(random.gauss(0, 0.015))) for o, c in zip(opens, closes)]
     df = pd.DataFrame({
         "date": dates,
-        "open": [p * (1 + random.uniform(-0.01, 0.01)) for p in prices],
-        "high": [p * (1 + abs(random.gauss(0, 0.015))) for p in prices],
-        "low": [p * (1 - abs(random.gauss(0, 0.015))) for p in prices],
-        "close": prices,
+        "open": opens,
+        "high": highs,
+        "low": lows,
+        "close": closes,
         "volume": [int(random.uniform(50000, 500000)) for _ in range(days)],
         "symbol": symbol,
     })
@@ -253,26 +251,9 @@ def _generate_demo_index(days=120):
 
 def _generate_demo_stock_list():
     """生成模拟股票列表"""
-    stocks = [
-        ("600519", "贵州茅台", 1500, 35, 10.2),
-        ("000858", "五粮液", 130, 22, 5.1),
-        ("601318", "中国平安", 48, 8.5, 1.1),
-        ("600036", "招商银行", 35, 6.2, 0.9),
-        ("600276", "恒瑞医药", 45, 55, 8.3),
-        ("000725", "京东方A", 4.5, 28, 1.2),
-        ("601012", "隆基绿能", 18, 15, 2.1),
-        ("300750", "宁德时代", 200, 28, 5.8),
-        ("600900", "长江电力", 28, 22, 3.5),
-        ("002594", "比亚迪", 250, 32, 6.2),
-        ("601899", "紫金矿业", 15, 12, 2.8),
-        ("600030", "中信证券", 20, 18, 1.5),
-        ("000001", "平安银行", 11, 5.5, 0.6),
-        ("601398", "工商银行", 5, 5.8, 0.7),
-        ("600887", "伊利股份", 28, 20, 4.2),
-    ]
     return [{"code": c, "name": n, "price": p, "change_pct": round(random.uniform(-3, 3), 2),
              "pe": pe, "pb": pb, "market_cap": p * random.uniform(1e9, 1e11)}
-            for c, n, p, pe, pb in stocks]
+            for c, n, p, pe, pb in DEMO_STOCKS]
 
 
 # ── 统一接口 ──────────────────────────────────────────────

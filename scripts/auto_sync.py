@@ -273,7 +273,8 @@ def _process_pending_files(files: list, output_dir: str) -> dict:
                 all_trades.extend(data)
             elif isinstance(data, dict) and "trades" in data:
                 all_trades.extend(data["trades"])
-        except:
+        except (json.JSONDecodeError, OSError, ValueError) as e:
+            print(f"  ⚠ 跳过 {fpath}: {e}")
             pass
 
     if not all_trades:
@@ -286,8 +287,8 @@ def _process_pending_files(files: list, output_dir: str) -> dict:
     for fpath in files:
         try:
             os.rename(fpath, os.path.join(processed_dir, os.path.basename(fpath)))
-        except:
-            pass
+        except OSError as e:
+            print(f"  ⚠ 移动失败 {fpath}: {e}")
 
     return {"status": "found", "file_count": len(files), "trade_count": len(all_trades), "result": result}
 
@@ -303,7 +304,7 @@ def _generate_fallback_message() -> dict:
         try:
             with open(counter_path) as f:
                 counter = json.load(f)
-        except:
+        except (json.JSONDecodeError, OSError):
             pass
 
     # 检查是否同一天连续

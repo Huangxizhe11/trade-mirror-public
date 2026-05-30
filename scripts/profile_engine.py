@@ -439,7 +439,7 @@ def _calc_emotion_fragility(chat_data, trades):
                     if any(kw in m.get("text", "") for kw in emotion_kw):
                         fragile_msgs += 1
                     break
-            except:
+            except (ValueError, TypeError):
                 pass
     ratio = fragile_msgs / max(total_loss_period_msgs, 1)
     score = max(10, min(95, int(100 - ratio * 120)))
@@ -648,7 +648,7 @@ def _calc_avg_hold_days(trades):
         dt_str = t.get("trade_time","")
         try:
             dt = datetime.fromisoformat(dt_str.replace("Z","+00:00"))
-        except:
+        except (ValueError, TypeError):
             continue
         if t.get("direction") == "buy":
             buy_map[code] = dt
@@ -661,7 +661,7 @@ def _calc_avg_hold_days(trades):
 def _extract_hour(trade):
     try:
         return int(trade.get("trade_time","")[11:13])
-    except:
+    except (ValueError, TypeError, IndexError):
         return None
 
 
@@ -722,7 +722,7 @@ def _generate_summary_v24(dims, archetype, total_score, consistency):
     weak = [d for d in dims.values() if d["score"] < 40]
     strong = [d for d in dims.values() if d["score"] > 70]
     lines = [
-        f"## 🧬 你的24维交易人格画像 (v22)",
+        f"## 🧬 你的24维交易人格画像 (v3.0)",
         f"",
         f"**综合评分**: {total_score}/100",
         f"**交易风格**: {archetype['type']}（置信度 {archetype['confidence']}%）",
@@ -846,27 +846,6 @@ def anonymize_chat(chat_data: Dict, level: str = "community") -> Dict:
             m["text"] = text
         clean.pop("sender", None)
     return clean
-
-
-# ── 隐私提示对话模板 ─────────────────────────────────────────
-
-PRIVACY_PROMPTS = {
-    "local": {
-        "icon": "🟢",
-        "name": "本地模式",
-        "prompt": "你选择了本地模式。所有交易数据只保存在你的电脑上，不会上传到任何云端服务。画像分析完全本地运行。",
-    },
-    "cloud": {
-        "icon": "🔵",
-        "name": "云端备份模式",
-        "prompt": "你选择了云端备份模式。交易数据在上传前会自动脱敏——股票代码和名称会被匿名化，保留行为模式用于分析。你可以随时切换回本地模式，云端数据会被删除。要继续吗？",
-    },
-    "community": {
-        "icon": "🟣",
-        "name": "社区模式",
-        "prompt": "你选择了社区模式。脱敏后的匿名行为数据会进入社区排行榜和蒸馏池。你的真实身份、具体股票和金额都不会暴露。只有当你达标后主动选择'把我蒸馏到社区'，才会创建一份完全匿名的画像摘要。要加入吗？",
-    },
-}
 
 
 # ── Demo数据 ─────────────────────────────────────────────────
@@ -1008,7 +987,7 @@ def generate_demo_chat():
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description="交易镜 24维画像引擎 v22")
+    parser = argparse.ArgumentParser(description="交易镜 24维画像引擎 v3.0")
     parser.add_argument("--input", help="trades.json")
     parser.add_argument("--chat", help="chat_analysis.json (可选)")
     parser.add_argument("--survey", help="survey_results.json (可选)")
@@ -1021,7 +1000,7 @@ if __name__ == "__main__":
         chat = generate_demo_chat()
         profile = calculate_profile(trades, chat, None)
         print(json.dumps(profile, ensure_ascii=False, indent=2))
-        print(f"\n📊 共{trades[0] if False else len(trades)}笔交易 + {chat['message_count']}条聊天消息")
+        print(f"\n📊 共{len(trades)}笔交易 + {chat['message_count']}条聊天消息")
         sys.exit(0)
 
     trades = []

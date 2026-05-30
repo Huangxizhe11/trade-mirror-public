@@ -49,7 +49,8 @@ def load_all_masters() -> Dict[str, Dict]:
                         masters[name].setdefault("quotes", []).extend(enriched["additional_quotes"])
                     if "famous_trades" in enriched:
                         masters[name]["famous_trades"] = enriched["famous_trades"]
-        except Exception as e:
+        except (json.JSONDecodeError, OSError, KeyError) as e:
+            print(f"  ⚠ 加载大师 {name} 失败: {e}")
             continue
 
     return masters if masters else _get_fallback_masters()

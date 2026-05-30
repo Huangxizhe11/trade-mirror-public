@@ -25,8 +25,12 @@ TEMPLATES_PATH = os.path.join(DATA_DIR, "strategy_templates.json")
 
 
 def _load_templates():
-    with open(TEMPLATES_PATH) as f:
-        return json.load(f)["templates"]
+    try:
+        with open(TEMPLATES_PATH) as f:
+            return json.load(f)["templates"]
+    except (FileNotFoundError, json.JSONDecodeError, KeyError) as e:
+        print(f"  {C.RED}✗ 加载策略模板失败: {e}{C.RESET}")
+        return {}
 
 
 def list_templates():
@@ -146,8 +150,12 @@ def _load_master(name):
     path = os.path.join(MASTERS_PRESET_DIR, f"{name}.json")
     if not os.path.exists(path):
         return None
-    with open(path) as f:
-        return json.load(f)
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (json.JSONDecodeError, OSError) as e:
+        print(f"  {C.YELLOW}⚠ 加载大师 {name} 失败: {e}{C.RESET}")
+        return None
 
 
 def clone_master_strategy(master_name):
@@ -342,12 +350,12 @@ def _score_template(template, user_dims):
 
     # 动量/突破策略适合追涨倾向高的人
     if "动量" in tmpl_name or "突破" in tmpl_name:
-        if chase < 40:
+        if chase >= 60:
             score += 20
-            reasons.append("你的追涨倾向低，适合突破确认后入场")
+            reasons.append("你的追涨倾向高，适合动量突破策略")
         else:
             score -= 10
-            reasons.append("你已偏向追涨，此策略可能加强冲动")
+            reasons.append("你追涨倾向低，动量策略可能不适合你的风格")
 
     # 低吸策略适合抄底型
     if "低吸" in tmpl_name or "回调" in tmpl_name:

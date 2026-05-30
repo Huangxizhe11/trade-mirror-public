@@ -45,37 +45,42 @@ def generate_tags(profile: Dict) -> Dict:
     dims = profile.get("dimensions", {})
 
     # 标签规则（参考 TurtleTrace 情绪标签思路，但自动推导）
-    # 使用 English key 访问 v22 嵌套结构
+    # 使用 English key 访问嵌套结构
     tags = []
     rules = [
-        # (English key, 阈值, 标签, 类型)
-        ("chase_high", 70, "追高型", "style"),
-        ("chase_high", 30, "低吸型", "style"),
-        ("bottom_fish", 70, "抄底型", "style"),
-        ("hold_period", 80, "长线持有者", "horizon"),
-        ("hold_period", 30, "短线交易者", "horizon"),
-        ("switch_rate", 70, "高频换手", "horizon"),
-        ("switch_rate", 30, "低频交易", "horizon"),
-        ("stop_loss", 70, "严格止损", "discipline"),
-        ("stop_loss", 30, "止损犹豫", "discipline"),
-        ("concentration", 80, "重仓集中", "risk"),
-        ("concentration", 30, "分散投资", "risk"),
-        ("drawdown_tolerance", 70, "扛单型", "risk"),
-        ("emotion_fragility", 70, "情绪敏感", "psych"),
-        ("emotion_fragility", 30, "心态稳定", "psych"),
-        ("consistency_gap", 70, "知行合一", "discipline"),
-        ("consistency_gap", 30, "知行偏差", "discipline"),
-        ("info_dependency", 70, "信息依赖型", "psych"),
-        ("info_dependency", 30, "独立判断", "psych"),
-        ("social_influence", 70, "社交驱动", "psych"),
-        ("social_influence", 30, "独立思考", "psych"),
+        # (English key, 阈值, 标签, 类型, 方向)
+        # direction: "high" = val >= threshold, "low" = val < threshold
+        ("chase_high", 70, "追高型", "style", "high"),
+        ("chase_high", 30, "低吸型", "style", "low"),
+        ("bottom_fish", 70, "抄底型", "style", "high"),
+        ("hold_period", 80, "长线持有者", "horizon", "high"),
+        ("hold_period", 30, "短线交易者", "horizon", "low"),
+        ("switch_rate", 70, "高频换手", "horizon", "high"),
+        ("switch_rate", 30, "低频交易", "horizon", "low"),
+        ("stop_loss", 70, "严格止损", "discipline", "high"),
+        ("stop_loss", 30, "止损犹豫", "discipline", "low"),
+        ("concentration", 80, "重仓集中", "risk", "high"),
+        ("concentration", 30, "分散投资", "risk", "low"),
+        ("drawdown_tolerance", 70, "扛单型", "risk", "high"),
+        ("emotion_fragility", 70, "情绪敏感", "psych", "high"),
+        ("emotion_fragility", 30, "心态稳定", "psych", "low"),
+        ("consistency_gap", 70, "知行合一", "discipline", "high"),
+        ("consistency_gap", 30, "知行偏差", "discipline", "low"),
+        ("info_dependency", 70, "信息依赖型", "psych", "high"),
+        ("info_dependency", 30, "独立判断", "psych", "low"),
+        ("social_influence", 70, "社交驱动", "psych", "high"),
+        ("social_influence", 30, "独立思考", "psych", "low"),
     ]
 
-    for key, threshold, label, category in rules:
+    for key, threshold, label, category, direction in rules:
         val = _get_dim_score(dims, key)
-        if key in dims and val >= threshold:
-            tags.append({"label": label, "category": category,
-                         "value": val, "dimension": _get_dim_name(dims, key)})
+        if key in dims:
+            if direction == "high" and val >= threshold:
+                tags.append({"label": label, "category": category,
+                             "value": val, "dimension": _get_dim_name(dims, key)})
+            elif direction == "low" and val < threshold:
+                tags.append({"label": label, "category": category,
+                             "value": val, "dimension": _get_dim_name(dims, key)})
     
     # 去重：同一维度取最高分
     seen = {}

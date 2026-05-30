@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-交易镜 · 可视化报告生成器 v2.4
+交易镜 · 可视化报告生成器 v3.0
 Report Generator — 生成含雷达图 + 多看板的自包含 HTML 报告
 
 输入: profile + benchmark + market + drawdown + mirror_comparison
@@ -195,8 +195,12 @@ def generate_radar_report(profile: dict, benchmark: dict = None,
     """生成含 24 维雷达图的完整自包含 HTML 报告"""
 
     template_path = os.path.join(ASSETS_DIR, "profile_radar.html")
-    with open(template_path) as f:
-        template = f.read()
+    try:
+        with open(template_path) as f:
+            template = f.read()
+    except FileNotFoundError:
+        print(f"  ✗ 报告模板不存在: {template_path}")
+        return output_path or ""
 
     dims = profile.get("dimensions", {})
     archetype = profile.get("archetype", {})
@@ -393,7 +397,7 @@ def generate_backtest_report(result, output_path=None):
 
 if __name__ == "__main__":
     import argparse
-    p = argparse.ArgumentParser(description="可视化报告生成器 v2.4")
+    p = argparse.ArgumentParser(description="可视化报告生成器 v3.0")
     p.add_argument("--profile", required=True)
     p.add_argument("--benchmark")
     p.add_argument("--market")

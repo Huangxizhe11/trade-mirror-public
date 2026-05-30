@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from config import (
     PROJECT_ROOT, DATA_DIR, DEMO_DIR, PROFILE_DIR, REPORTS_DIR,
     MASTERS_PRESET_DIR, MASTERS_CUSTOM_DIR, ACCOUNTS_DIR,
-    ASSETS_DIR, USER_DATA_ROOT, C,
+    ASSETS_DIR, USER_DATA_ROOT, DEFAULT_SYMBOLS, C,
 )
 from profile_engine import calculate_profile, generate_demo_trades, generate_demo_chat
 from market_matcher import run_matcher
@@ -38,7 +38,7 @@ from user_identity import (
     check_achievements, growth_curve,
 )
 from survey_engine import analyze_data_coverage, generate_survey_plan
-from report_gen import generate_radar_report
+from report_gen import generate_radar_report, generate_backtest_report
 from strategy_engine import (
     generate_strategy, list_templates, describe_strategy,
     save_strategy, load_strategy, match_strategy_for_profile,
@@ -201,10 +201,10 @@ def cmd_demo():
         with open(chat_path, "w") as f:
             json.dump(chat, f, ensure_ascii=False, indent=2)
     else:
-        with open(trades_path) as f:
-            trades = json.load(f)
-        with open(chat_path) as f:
-            chat = json.load(f)
+        trades = _load_json(trades_path, "Demo 交割单")
+        chat = _load_json(chat_path, "Demo 聊天数据")
+        if trades is None:
+            return
 
     print(f"  📊 交易数据: {len(trades)} 笔")
     print(f"  💬 聊天数据: {'有' if chat else '无'}")
@@ -303,8 +303,9 @@ def cmd_survey():
     if not os.path.exists(profile_path):
         print(f"  {C.RED}✗ 请先运行分析 (trade_mirror.py analyze){C.RESET}")
         return
-    with open(profile_path) as f:
-        profile = json.load(f)
+    profile = _load_json(profile_path, "画像")
+    if profile is None:
+        return
     coverage = analyze_data_coverage(profile)
     print_header("📋 问卷覆盖分析")
     print(f"  缺口维度: {len(coverage['dimensions_need_survey'])} 个")
@@ -344,8 +345,9 @@ def cmd_mirror():
     if not os.path.exists(profile_path):
         print(f"  {C.RED}✗ 请先运行分析{C.RESET}")
         return
-    with open(profile_path) as f:
-        profile = json.load(f)
+    profile = _load_json(profile_path, "画像")
+    if profile is None:
+        return
 
     # 优先找真实数据，其次 demo 数据
     trades_path = None
@@ -390,8 +392,9 @@ def cmd_screen(master=None, filters=None, profile=False, top=20):
     if profile:
         profile_path = os.path.join(PROFILE_DIR, "profile.json")
         if os.path.exists(profile_path):
-            with open(profile_path) as f:
-                p = json.load(f)
+            p = _load_json(profile_path, "画像")
+            if p is None:
+                return
         else:
             print(f"  {C.YELLOW}⚠ 未找到画像，请先运行分析{C.RESET}")
             return
@@ -480,7 +483,7 @@ def cmd_backtest(strategy_path=None, template=None, master=None,
     else:
         from data_fetcher import fetch_daily, fetch_index
         if not sym_list:
-            sym_list = ["600519", "000858", "601318", "600036", "300750"]
+            sym_list = DEFAULT_SYMBOLS
         data = {}
         for sym in sym_list:
             df = fetch_daily(sym, start, end)
@@ -495,10 +498,17 @@ def cmd_backtest(strategy_path=None, template=None, master=None,
     print_backtest_result(result)
 
     # 保存
-    output_path = os.path.join(REPORTS_DIR, f"backtest_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json")
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    ts = datetime.now().strftime('%Y%m%d_%H%M%S')
+    output_path = os.path.join(REPORTS_DIR, f"backtest_{ts}.json")
     with open(output_path, "w") as f:
         json.dump(result.to_dict(), f, ensure_ascii=False, indent=2)
     print(f"  {C.GREEN}✓{C.RESET} 结果已保存: {output_path}")
+
+    # 生成 HTML 报告
+    html_path = os.path.join(REPORTS_DIR, f"backtest_{ts}.html")
+    generate_backtest_report(result, html_path)
+    print(f"  {C.GREEN}✓{C.RESET} HTML 报告: {html_path}")
 
 
 # ── 交互式菜单 ────────────────────────────────────────
@@ -598,7 +608,7 @@ def _save_json(data, directory, filename):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="交易镜 TradeMirror v2.4 · AI 个人交易教练",
+        description="交易镜 TradeMirror v3.0 · AI 个人交易教练",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 示例:

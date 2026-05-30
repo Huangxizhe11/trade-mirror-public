@@ -159,7 +159,7 @@ def calculate_relativity_v2(
     emo = _s("emotion_fragility")
     loss_beh = _s("loss_behavior")
     profit_beh = _s("profit_behavior")
-    psycho = int(100 - emo * 0.4 - ((loss_beh + profit_beh) / 2) * 0.3 + 50)
+    psycho = int(100 - emo * 0.4 - ((loss_beh + profit_beh) / 2) * 0.3)
     psycho = max(10, min(100, psycho))
     scores["psycho"] = psycho
     if psycho >= 75: details["psycho"] = "冷静理性"
