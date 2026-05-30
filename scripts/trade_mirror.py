@@ -629,6 +629,8 @@ def main():
   python trade_mirror.py roundtable         # 圆桌会
   python trade_mirror.py mirror             # 镜子人
   python trade_mirror.py growth             # 成长曲线
+  python trade_mirror.py agent start        # 启动自主 Agent
+  python trade_mirror.py agent start --demo # Agent + 立即执行全部任务
 """,
     )
 
@@ -700,6 +702,13 @@ def main():
     p_bt.add_argument("--symbols", help="股票代码列表")
     p_bt.add_argument("--cash", type=float, default=100000, help="初始资金")
 
+    # agent
+    p_agent = sub.add_parser("agent", help="自主 Agent 模式")
+    p_agent.add_argument("agent_cmd", nargs="?", default="start",
+                         choices=["start", "run-once", "status"],
+                         help="Agent 命令 (默认: start)")
+    p_agent.add_argument("--demo", action="store_true", help="Demo 模式：立即执行全部任务")
+
     # --demo flag
     parser.add_argument("--demo", action="store_true", help="一键 demo 全链路")
 
@@ -746,6 +755,18 @@ def main():
             master=args.master, demo=args.demo, start=args.start,
             end=args.end, symbols=args.symbols, cash=args.cash,
         )
+    elif args.command == "agent":
+        from agent import TradeAgent, print_status
+        agent = TradeAgent(demo=args.demo)
+        if args.agent_cmd == "status":
+            print_status(agent.status())
+        elif args.agent_cmd == "run-once":
+            agent.run_once()
+        else:
+            if args.demo:
+                agent.run_once()
+                print("\n--- 进入定时循环 ---\n")
+            agent.start()
     else:
         interactive_menu()
 
