@@ -50,6 +50,7 @@ from stock_screener import screen_stocks, FILTER_REGISTRY
 # ── ANSI 工具 ──────────────────────────────────────────
 
 def banner():
+    """打印应用标题横幅"""
     print(f"""
 {C.BOLD}{C.BLUE}╔══════════════════════════════════════════════════╗
 ║         🪞 交易镜 TradeMirror v3.0              ║
@@ -59,6 +60,7 @@ def banner():
 
 
 def dim_bar(score, width=25):
+    """生成 ANSI 彩色维度进度条"""
     """生成 ANSI 彩色维度条"""
     filled = int(width * score / 100)
     if score >= 70:
@@ -74,6 +76,7 @@ def dim_bar(score, width=25):
 
 
 def stop_light(level):
+    """返回停手信号的彩色文本"""
     if level == "red":
         return f"{C.RED}🔴 停手{C.RESET}"
     elif level == "yellow":
@@ -82,12 +85,14 @@ def stop_light(level):
 
 
 def print_header(title):
+    """打印带分隔线的标题"""
     print(f"\n{C.BOLD}{C.BLUE}{'─' * 50}")
     print(f"  {title}")
     print(f"{'─' * 50}{C.RESET}\n")
 
 
 def print_kv(key, value, indent=2):
+    """打印键值对"""
     spaces = " " * indent
     print(f"{spaces}{C.GRAY}{key}:{C.RESET} {value}")
 
@@ -514,6 +519,7 @@ def cmd_backtest(strategy_path=None, template=None, master=None,
 # ── 交互式菜单 ────────────────────────────────────────
 
 def interactive_menu():
+    """交互式菜单主循环"""
     banner()
     while True:
         print(f"{C.BOLD}  选择功能:{C.RESET}")
@@ -598,6 +604,7 @@ def interactive_menu():
 # ── 工具函数 ──────────────────────────────────────────
 
 def _save_json(data, directory, filename):
+    """保存数据为 JSON 文件"""
     path = os.path.join(directory, filename)
     with open(path, "w") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -607,6 +614,7 @@ def _save_json(data, directory, filename):
 # ── CLI 入口 ──────────────────────────────────────────
 
 def main():
+    """CLI 入口点"""
     parser = argparse.ArgumentParser(
         description="交易镜 TradeMirror v3.0 · AI 个人交易教练",
         formatter_class=argparse.RawDescriptionHelpFormatter,

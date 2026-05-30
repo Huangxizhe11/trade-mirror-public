@@ -19,10 +19,10 @@ Performance Relativity Engine v2 — 七维评级，不只看赚亏
 
 import json, os, sys
 from datetime import datetime, timedelta
-from typing import Dict, List, Any
+from typing import Dict, List
 
 sys.path.insert(0, os.path.dirname(__file__))
-from config import RELATIVITY_DIR as RESULT_DIR
+from config import RELATIVITY_DIR as RESULT_DIR, get_dim_score
 
 
 def calculate_relativity_v2(
@@ -104,13 +104,9 @@ def calculate_relativity_v2(
         details["history"] = "暂无历史数据"
 
     # ── ⑤ vs 海龟标准 ──
-    def _s(key, default=50):
-        d = dims.get(key, default)
-        return d.get("score", default) if isinstance(d, dict) else (d if isinstance(d, (int, float)) else default)
-
-    sl = _s("stop_loss")
-    pos = _s("concentration")
-    kxhy = _s("consistency_gap")
+    sl = get_dim_score(dims, "stop_loss")
+    pos = get_dim_score(dims, "concentration")
+    kxhy = get_dim_score(dims, "consistency_gap")
     # 海龟标准: 止损>70, 仓位>60, 知行>75
     turtle_score = min(100, int(
         sl * 0.35 +           # 止损纪律最重要

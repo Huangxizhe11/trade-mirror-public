@@ -18,7 +18,10 @@ import json
 import sys
 import os
 from datetime import datetime
-from typing import Dict, List, Any, Set, Optional
+from typing import Dict, List, Set, Optional
+
+sys.path.insert(0, os.path.dirname(__file__))
+from config import SURVEY_DECAY_TRADES
 
 # ── 题库加载 ────────────────────────────────────────────────
 
@@ -143,7 +146,7 @@ def analyze_data_coverage(profile: Dict) -> Dict:
             gaps[dim_key] = f"需要问卷补充: {desc}"
 
     # 问卷权重
-    survey_weight = max(0.0, 1.0 - trade_count / 200)
+    survey_weight = max(0.0, 1.0 - trade_count / SURVEY_DECAY_TRADES)
 
     # 动态选择需要问的维度（覆盖度<0.6）
     need_survey = [k for k, v in covered.items() if v < 0.6]
@@ -233,7 +236,7 @@ def apply_survey_answers(profile: Dict, answers: Dict) -> Dict:
     使用权重衰减算法：问卷权重随交易数据增加而降低
     """
     trade_count = profile.get("trade_count", 0)
-    survey_weight = max(0.0, 1.0 - trade_count / 200)
+    survey_weight = max(0.0, 1.0 - trade_count / SURVEY_DECAY_TRADES)
 
     dims = profile.get("dimensions", {})
 

@@ -11,23 +11,10 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Any, Optional
 
 sys.path.insert(0, os.path.dirname(__file__))
-from config import USER_DATA_ROOT as USER_DIR, PROFILE_DIR, IDENTITY_FILE
+from config import USER_DATA_ROOT as USER_DIR, PROFILE_DIR, IDENTITY_FILE, get_dim_score
 
-
-# ── 维度访问 Helper（兼容 v22 嵌套结构）─────────────────────
-
-def _get_dim_score(dims: Dict, key: str, default: int = 5) -> int:
-    """从 v22 风格的 dimensions dict 中获取分数.
-
-    dims 格式: {"chase_high": {"name":"追涨倾向", "score":93, "level":"极高", ...}, ...}
-    兼容旧格式: {"追涨倾向": 93, ...}
-    """
-    d = dims.get(key, default)
-    if isinstance(d, dict):
-        return d.get("score", d.get("value", default))
-    if isinstance(d, (int, float)):
-        return int(d)
-    return default
+# 兼容旧名称
+_get_dim_score = get_dim_score
 
 
 def _get_dim_name(dims: Dict, key: str) -> str:

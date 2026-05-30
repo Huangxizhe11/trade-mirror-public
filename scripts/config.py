@@ -82,6 +82,25 @@ for _d in [USER_DATA_ROOT, PROFILE_DIR, REPORTS_DIR, RAW_DIR,
     os.makedirs(_d, exist_ok=True)
 
 
+# ── 维度访问 Helper ─────────────────────────────────────────
+
+def get_dim_score(dims, key, default=5):
+    """从 dimensions dict 中获取分数（兼容嵌套和平铺格式）.
+
+    dims 格式: {"chase_high": {"name":"追涨倾向", "score":93, ...}, ...}
+    兼容旧格式: {"追涨倾向": 93, ...}
+    """
+    d = dims.get(key, default)
+    if isinstance(d, dict):
+        return d.get("score", d.get("value", default))
+    if isinstance(d, (int, float)):
+        return int(d)
+    return default
+
+
+SURVEY_DECAY_TRADES = 200  # 问卷权重衰减的交易笔数阈值
+
+
 # ── ANSI 颜色码 ──────────────────────────────────────────────
 
 class C:

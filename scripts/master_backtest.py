@@ -6,10 +6,10 @@ TradeMirror · 大师数字人引擎 v5
 
 import json, os, sys
 from datetime import datetime
-from typing import Dict, List, Any, Optional
+from typing import Dict, List
 
 sys.path.insert(0, os.path.dirname(__file__))
-from config import MASTERS_PRESET_DIR as MASTERS_DIR, MASTERS_CUSTOM_DIR as CUSTOM_DIR, ACCOUNTS_DIR, PROFILE_DIR, PROJECT_ROOT
+from config import MASTERS_PRESET_DIR as MASTERS_DIR, MASTERS_CUSTOM_DIR as CUSTOM_DIR, ACCOUNTS_DIR, PROFILE_DIR, PROJECT_ROOT, get_dim_score
 
 
 # ── 核心：从 JSON 档读取大师人格提示词 ─────────────
@@ -175,16 +175,12 @@ def mirror_vs_user(profile: Dict, trades: List[Dict], market_data: Dict = None) 
     """
     dims = profile.get("dimensions", {})
 
-    def _s(key, default=50):
-        d = dims.get(key, default)
-        return d.get("score", default) if isinstance(d, dict) else (d if isinstance(d, (int, float)) else default)
-
-    chase = _s("chase_high")
-    stop = _s("stop_loss")
-    emotion = _s("emotion_drive")
-    consistency = _s("consistency_gap")
-    info_dep = _s("info_dependency")
-    hold = _s("hold_period")
+    chase = get_dim_score(dims, "chase_high")
+    stop = get_dim_score(dims, "stop_loss")
+    emotion = get_dim_score(dims, "emotion_drive")
+    consistency = get_dim_score(dims, "consistency_gap")
+    info_dep = get_dim_score(dims, "info_dependency")
+    hold = get_dim_score(dims, "hold_period")
 
     mirror_actions = []
     divergence_count = 0
@@ -408,17 +404,12 @@ def build_mirror_profile(profile_path: str = None) -> Dict:
     
     dims = profile.get("dimensions", {})
 
-    # v22 兼容访问: 维度值格式为 {"name":"...", "score":93, ...}
-    def _s(key, default=5):
-        d = dims.get(key, default)
-        return d.get("score", default) if isinstance(d, dict) else (d if isinstance(d, (int, float)) else default)
-
-    chase = _s("chase_high")
-    hold = _s("hold_period")
-    stop = _s("stop_loss")
-    emotion = _s("emotion_fragility")
-    info = _s("info_dependency")
-    consistency = _s("consistency_gap")
+    chase = get_dim_score(dims, "chase_high")
+    hold = get_dim_score(dims, "hold_period")
+    stop = get_dim_score(dims, "stop_loss")
+    emotion = get_dim_score(dims, "emotion_fragility")
+    info = get_dim_score(dims, "info_dependency")
+    consistency = get_dim_score(dims, "consistency_gap")
     
     style = []
     if chase >= 70: style.append("偏好追涨")

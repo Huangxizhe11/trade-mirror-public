@@ -22,8 +22,11 @@ import json
 import sys
 import os
 from datetime import datetime, timedelta
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Optional
 from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.dirname(__file__))
+from config import SURVEY_DECAY_TRADES
 
 # ── 24维画像模型 ─────────────────────────────────────────────
 
@@ -249,7 +252,7 @@ def calculate_profile(trades: List[Dict], chat_data: Optional[Dict] = None,
     # ═══════════════════════════════════════
     # SECTION C: 问卷权重衰减
     # ═══════════════════════════════════════
-    survey_weight = max(0.0, 1.0 - n / 200)  # 200笔交易后问卷权重归零
+    survey_weight = max(0.0, 1.0 - n / SURVEY_DECAY_TRADES)
     survey_adjustments = {}
     if survey_data and survey_weight > 0:
         survey_adjustments = _apply_survey(survey_data, survey_weight,
