@@ -1,0 +1,206 @@
+{
+  "version": "v2.4",
+  "total_dimensions": 24,
+  "axes": {
+    "decision_style": {
+      "name": "决策模式",
+      "description": "你如何做出买卖决定",
+      "sub_dimensions": ["chase_high", "bottom_fish", "frequency", "decision_speed"]
+    },
+    "time_preference": {
+      "name": "时间偏好",
+      "description": "你的持仓时间倾向",
+      "sub_dimensions": ["hold_period", "switch_rate", "intraday_ratio", "overnight_ratio"]
+    },
+    "risk_attitude": {
+      "name": "风险态度",
+      "description": "你愿意承担多大风险",
+      "sub_dimensions": ["risk_control", "concentration", "stop_loss", "drawdown_tolerance"]
+    },
+    "emotional_control": {
+      "name": "情绪控制",
+      "description": "你的情绪对交易的影响",
+      "sub_dimensions": ["emotion_drive", "emotion_fragility", "profit_behavior", "loss_behavior"]
+    },
+    "execution_quality": {
+      "name": "执行质量",
+      "description": "你的交易执行水平",
+      "sub_dimensions": ["pnl_pattern", "pnl_asymmetry", "win_rate_trend", "timing"]
+    },
+    "social_intelligence": {
+      "name": "社交智能",
+      "description": "外界信息对你的影响",
+      "sub_dimensions": ["info_dependency", "social_influence", "consistency_gap"]
+    }
+  },
+  "dimensions": {
+    "frequency": {
+      "name": "交易频率",
+      "axis": "决策模式",
+      "description": "单位时间内交易的次数",
+      "scale": {"min": 1, "max": 100, "1": "极少交易", "50": "正常", "100": "极高频"},
+      "computed_from": "总交易笔数 / 交易天数"
+    },
+    "hold_period": {
+      "name": "持仓周期",
+      "axis": "时间偏好",
+      "description": "平均持股时长",
+      "scale": {"min": 1, "max": 100, "1": "日内超短", "50": "几周", "100": "超长线"},
+      "computed_from": "买入到卖出的平均天数"
+    },
+    "chase_high": {
+      "name": "追涨倾向",
+      "axis": "决策模式",
+      "description": "是否倾向于在价格上涨时追入",
+      "scale": {"min": 1, "max": 100, "1": "狂热追涨", "50": "中性", "100": "从不追涨"},
+      "computed_from": "买入价 vs 当日均价、前日收盘价的偏差"
+    },
+    "bottom_fish": {
+      "name": "抄底倾向",
+      "axis": "决策模式",
+      "description": "是否倾向于在价格下跌时抄底",
+      "scale": {"min": 1, "max": 100, "1": "绝不抄底", "50": "偶尔", "100": "越跌越买"},
+      "computed_from": "买入价 vs N日低点、连续下跌天数"
+    },
+    "stop_loss": {
+      "name": "止损纪律",
+      "axis": "风险态度",
+      "description": "是否按计划止损",
+      "scale": {"min": 1, "max": 100, "1": "从不止损", "50": "偶尔执行", "100": "严格止损"},
+      "computed_from": "止损执行率、亏损超过阈值后的持仓天数"
+    },
+    "take_profit": {
+      "name": "止盈节奏",
+      "axis": "风险态度",
+      "description": "盈利时何时兑现",
+      "scale": {"min": 1, "max": 100, "1": "赚一点就跑", "50": "正常止盈", "100": "死拿不卖"},
+      "computed_from": "盈利交易的平均持仓天数、止盈执行率"
+    },
+    "concentration": {
+      "name": "仓位集中度",
+      "axis": "风险态度",
+      "description": "资金是集中还是分散",
+      "scale": {"min": 1, "max": 100, "1": "极度分散", "50": "适中", "100": "重仓单票"},
+      "computed_from": "单票仓位占比、持仓票数"
+    },
+    "emotion_drive": {
+      "name": "情绪驱动系数",
+      "axis": "情绪控制",
+      "description": "情绪对交易决策的影响程度",
+      "scale": {"min": 1, "max": 100, "1": "完全被情绪支配", "50": "正常", "100": "极度冷静理性"},
+      "computed_from": "情绪标签分布、盈亏后操作变化"
+    },
+    "pnl_pattern": {
+      "name": "盈亏分布模式",
+      "axis": "执行质量",
+      "description": "盈利和亏损的分布特征",
+      "scale": {"min": 1, "max": 100, "1": "频繁小亏", "50": "均匀分布", "100": "偶尔大赚"},
+      "computed_from": "盈亏金额的标准差、偏度"
+    },
+    "timing": {
+      "name": "交易时机偏好",
+      "axis": "执行质量",
+      "description": "偏好在什么时间段交易",
+      "scale": {"min": 1, "max": 100, "1": "开盘抢跑", "50": "均匀分布", "100": "尾盘突击"},
+      "computed_from": "首笔交易时间、交易时间分布"
+    },
+    "switch_rate": {
+      "name": "换股频率",
+      "axis": "时间偏好",
+      "description": "切换持仓标的的频率",
+      "scale": {"min": 1, "max": 100, "1": "极高频", "50": "正常", "100": "极低（专注）"},
+      "computed_from": "一定时期内买卖的股票种类数 / 交易天数"
+    },
+    "risk_control": {
+      "name": "风控执行力",
+      "axis": "风险态度",
+      "description": "风险控制规则的执行程度",
+      "scale": {"min": 1, "max": 100, "1": "毫无风控", "50": "偶尔执行", "100": "严格风控"},
+      "computed_from": "止损执行率、仓位控制、单票上限遵守"
+    },
+    "drawdown_tolerance": {
+      "name": "回撤容忍度",
+      "axis": "风险态度",
+      "description": "能承受多大亏损才割肉",
+      "scale": {"min": 1, "max": 100, "1": "亏3%就跑", "50": "正常", "100": "亏50%还拿着"},
+      "computed_from": "最大浮亏幅度、补仓次数"
+    },
+    "pnl_asymmetry": {
+      "name": "盈亏比不对称",
+      "axis": "执行质量",
+      "description": "赚的时候赚得多还是亏的时候亏得多",
+      "scale": {"min": 1, "max": 100, "1": "亏大赚小", "50": "相等", "100": "赚大亏小"},
+      "computed_from": "平均盈利 / 平均亏损"
+    },
+    "info_dependency": {
+      "name": "信息依赖度",
+      "axis": "社交智能",
+      "description": "是否依赖他人意见做决策",
+      "scale": {"min": 1, "max": 100, "1": "完全独立", "50": "会参考", "100": "完全依赖"},
+      "computed_from": "对话中询问他人意见的频率、买入理由分析"
+    },
+    "social_influence": {
+      "name": "社交影响力",
+      "axis": "社交智能",
+      "description": "是否容易被群/朋友影响",
+      "scale": {"min": 1, "max": 100, "1": "完全不受影响", "50": "偶尔被影响", "100": "完全被带节奏"},
+      "computed_from": "对话中提及「群友说/朋友说」的频率"
+    },
+    "emotion_fragility": {
+      "name": "情绪脆弱度",
+      "axis": "情绪控制",
+      "description": "盈亏对情绪的影响程度",
+      "scale": {"min": 1, "max": 100, "1": "极度冷静", "50": "正常", "100": "极度情绪化"},
+      "computed_from": "对话情感分析、盈亏后行为变化"
+    },
+    "consistency_gap": {
+      "name": "知行合一度",
+      "axis": "社交智能",
+      "description": "说的和做的是否一致",
+      "scale": {"min": 1, "max": 100, "1": "言行完全不一致", "50": "基本一致", "100": "说到做到"},
+      "computed_from": "自评信念 vs 实际交易行为的偏差"
+    },
+    "intraday_ratio": {
+      "name": "日内交易占比",
+      "axis": "时间偏好",
+      "description": "当天买当天卖的交易占比",
+      "scale": {"min": 1, "max": 100, "1": "几乎全是", "50": "偶尔", "100": "从不T+0"},
+      "computed_from": "日内买卖笔数 / 总交易笔数"
+    },
+    "overnight_ratio": {
+      "name": "隔夜持仓偏向",
+      "axis": "时间偏好",
+      "description": "是否愿意持仓过夜",
+      "scale": {"min": 1, "max": 100, "1": "绝不隔夜", "50": "无所谓", "100": "总是隔夜"},
+      "computed_from": "持仓过夜的交易占比"
+    },
+    "decision_speed": {
+      "name": "决策速度",
+      "axis": "决策模式",
+      "description": "从看到机会到下单的速度",
+      "scale": {"min": 1, "max": 100, "1": "极度犹豫", "50": "正常", "100": "闪电下单"},
+      "computed_from": "情绪标签中冲动vs深思的比例"
+    },
+    "profit_behavior": {
+      "name": "盈利后行为",
+      "axis": "情绪控制",
+      "description": "赚钱后是加仓还是落袋",
+      "scale": {"min": 1, "max": 100, "1": "赚了就卖", "50": "正常", "100": "越赚越拿"},
+      "computed_from": "盈利后3日内的操作（卖/加/不动）"
+    },
+    "loss_behavior": {
+      "name": "亏损后行为",
+      "axis": "情绪控制",
+      "description": "亏钱后是止损还是加仓",
+      "scale": {"min": 1, "max": 100, "1": "果断止损", "50": "犹豫", "100": "死扛+补仓"},
+      "computed_from": "亏损后3日内的操作（止损/扛/加仓）"
+    },
+    "win_rate_trend": {
+      "name": "胜率趋势",
+      "axis": "执行质量",
+      "description": "近期胜率是上升还是下降",
+      "scale": {"min": 1, "max": 100, "1": "持续下降", "50": "平稳", "100": "持续上升"},
+      "computed_from": "滚动20笔胜率变化"
+    }
+  }
+}

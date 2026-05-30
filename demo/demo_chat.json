@@ -1,0 +1,299 @@
+{
+  "source": "模拟微信群聊天记录 (2026.01-03)",
+  "message_count": 38,
+  "sender": "用户A（Demo用户）",
+  "messages": [
+    {
+      "date": "2026-01-06",
+      "text": "新年第一周 开门红！昨天买的茅台今天涨了3%",
+      "sender": "user"
+    },
+    {
+      "date": "2026-01-06",
+      "text": "恭喜恭喜 我也买了点五粮液",
+      "sender": "群友A-老王"
+    },
+    {
+      "date": "2026-01-09",
+      "text": "新能源板块起飞 宁德时代能不能追？",
+      "sender": "群友B-小李"
+    },
+    {
+      "date": "2026-01-09",
+      "text": "追！我刚挂单了",
+      "sender": "user"
+    },
+    {
+      "date": "2026-01-13",
+      "text": "完了 宁德时代回调了3% 我是不是追高了",
+      "sender": "user"
+    },
+    {
+      "date": "2026-01-13",
+      "text": "别慌 长期看好 拿住",
+      "sender": "群友A-老王"
+    },
+    {
+      "date": "2026-01-15",
+      "text": "明天必须清仓 不能再赌了",
+      "sender": "user"
+    },
+    {
+      "date": "2026-01-16",
+      "text": "兄弟们我加仓了茅台 冲",
+      "sender": "user"
+    },
+    {
+      "date": "2026-01-20",
+      "text": "比亚迪出利空了 要不要跑",
+      "sender": "群友C-张姐"
+    },
+    {
+      "date": "2026-01-20",
+      "text": "我先跑为敬 已经挂单了",
+      "sender": "user"
+    },
+    {
+      "date": "2026-01-22",
+      "text": "又亏了 心态崩了😭",
+      "sender": "user"
+    },
+    {
+      "date": "2026-01-22",
+      "text": "兄弟稳住 亏多少？",
+      "sender": "群友B-小李"
+    },
+    {
+      "date": "2026-01-22",
+      "text": "两万多了 想哭",
+      "sender": "user"
+    },
+    {
+      "date": "2026-02-03",
+      "text": "再也不追高了 血的教训",
+      "sender": "user"
+    },
+    {
+      "date": "2026-02-05",
+      "text": "大佬说科大讯飞有内幕 我跟了",
+      "sender": "user"
+    },
+    {
+      "date": "2026-02-05",
+      "text": "别信内幕消息 自己研究",
+      "sender": "群友A-老王"
+    },
+    {
+      "date": "2026-02-10",
+      "text": "今天大盘涨了2% 我的票居然没动",
+      "sender": "user"
+    },
+    {
+      "date": "2026-02-14",
+      "text": "今天追了个涨停板 看明天",
+      "sender": "user"
+    },
+    {
+      "date": "2026-02-14",
+      "text": "涨停板风险很大的 要设好止损",
+      "sender": "群友C-张姐"
+    },
+    {
+      "date": "2026-02-17",
+      "text": "涨停板第二天果然跌了 亏了5000",
+      "sender": "user"
+    },
+    {
+      "date": "2026-02-18",
+      "text": "我要设止损 亏损5%就割",
+      "sender": "user"
+    },
+    {
+      "date": "2026-02-18",
+      "text": "说到做到啊 别又扛着",
+      "sender": "群友B-小李"
+    },
+    {
+      "date": "2026-02-20",
+      "text": "又扛了三天 亏了15%😭",
+      "sender": "user"
+    },
+    {
+      "date": "2026-02-24",
+      "text": "京东方A才4块钱 买了一万股 搏一搏",
+      "sender": "user"
+    },
+    {
+      "date": "2026-03-01",
+      "text": "三月了 新的开始 我要管住手",
+      "sender": "user"
+    },
+    {
+      "date": "2026-03-03",
+      "text": "今天没操作！进步了",
+      "sender": "user"
+    },
+    {
+      "date": "2026-03-05",
+      "text": "今天操作了6笔 又管不住了",
+      "sender": "user"
+    },
+    {
+      "date": "2026-03-08",
+      "text": "再也不追高了（第三遍了）",
+      "sender": "user"
+    },
+    {
+      "date": "2026-03-11",
+      "text": "涨停板买入 格局打开",
+      "sender": "user"
+    },
+    {
+      "date": "2026-03-11",
+      "text": "你不是说不追高了吗😂",
+      "sender": "群友A-老王"
+    },
+    {
+      "date": "2026-03-15",
+      "text": "大佬推荐的票真好 跟了赚了",
+      "sender": "user"
+    },
+    {
+      "date": "2026-03-15",
+      "text": "独立判断比较好 别老跟人",
+      "sender": "群友C-张姐"
+    },
+    {
+      "date": "2026-03-18",
+      "text": "今天大盘暴跌 我全跑了",
+      "sender": "user"
+    },
+    {
+      "date": "2026-03-18",
+      "text": "恐慌割肉了？应该分析下原因",
+      "sender": "群友B-小李"
+    },
+    {
+      "date": "2026-03-20",
+      "text": "为什么我总是赚小亏大",
+      "sender": "user"
+    },
+    {
+      "date": "2026-03-25",
+      "text": "这个月亏了2万 哭了",
+      "sender": "user"
+    },
+    {
+      "date": "2026-03-28",
+      "text": "群里有大佬带带我吗",
+      "sender": "user"
+    },
+    {
+      "date": "2026-03-28",
+      "text": "自己学吧 带不动😂",
+      "sender": "群友A-老王"
+    }
+  ],
+  "sentiment_timeline": [
+    {
+      "date": "2026-01-06",
+      "sentiment": "兴奋",
+      "category": "action"
+    },
+    {
+      "date": "2026-01-13",
+      "sentiment": "焦虑",
+      "category": "action"
+    },
+    {
+      "date": "2026-01-15",
+      "sentiment": "决心",
+      "category": "self_promise"
+    },
+    {
+      "date": "2026-01-16",
+      "sentiment": "冲动",
+      "category": "action"
+    },
+    {
+      "date": "2026-01-22",
+      "sentiment": "崩溃",
+      "category": "emotion_crash"
+    },
+    {
+      "date": "2026-02-03",
+      "sentiment": "后悔",
+      "category": "self_promise"
+    },
+    {
+      "date": "2026-02-05",
+      "sentiment": "冲动",
+      "category": "social_signal"
+    },
+    {
+      "date": "2026-02-14",
+      "sentiment": "兴奋",
+      "category": "action"
+    },
+    {
+      "date": "2026-02-20",
+      "sentiment": "焦虑",
+      "category": "emotion_crash"
+    },
+    {
+      "date": "2026-03-08",
+      "sentiment": "决心",
+      "category": "self_promise"
+    },
+    {
+      "date": "2026-03-11",
+      "sentiment": "冲动",
+      "category": "action"
+    },
+    {
+      "date": "2026-03-18",
+      "sentiment": "恐慌",
+      "category": "action"
+    },
+    {
+      "date": "2026-03-25",
+      "sentiment": "崩溃",
+      "category": "emotion_crash"
+    }
+  ],
+  "keywords": {
+    "self_promise": [
+      "清仓",
+      "不追高",
+      "要止损",
+      "管住手",
+      "不再赌",
+      "血的教训",
+      "新的开始"
+    ],
+    "action": [
+      "加仓",
+      "追了",
+      "跟了",
+      "涨停板买入",
+      "全跑了",
+      "挂单了"
+    ],
+    "social_signal": [
+      "大佬说",
+      "带带我",
+      "推荐",
+      "跟了",
+      "大佬推荐"
+    ],
+    "emotion_crash": [
+      "心态崩了",
+      "哭了",
+      "亏了",
+      "后悔",
+      "为什么",
+      "想哭",
+      "完了"
+    ]
+  }
+}

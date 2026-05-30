@@ -1,0 +1,187 @@
+{
+  "name": "镜子人",
+  "category": "你的AI镜像",
+  "philosophy": "你的交易人格——不管对错，这是你的模式。",
+  "trading_style": "择时中性、耐心长线",
+  "dimensions": {
+    "frequency": {
+      "name": "交易频率",
+      "icon": "⚡",
+      "score": 95,
+      "level": "极高",
+      "group": "交易节奏"
+    },
+    "hold_period": {
+      "name": "持仓周期",
+      "icon": "📅",
+      "score": 95,
+      "level": "中线(5-20天)",
+      "group": "交易节奏",
+      "detail": "平均持仓5.6天"
+    },
+    "timing": {
+      "name": "交易时机偏好",
+      "icon": "⏰",
+      "score": 60,
+      "level": "全天交易",
+      "group": "交易节奏"
+    },
+    "chase_high": {
+      "name": "追涨倾向",
+      "icon": "📈",
+      "score": 48,
+      "level": "偏强",
+      "group": "行为模式"
+    },
+    "bottom_fish": {
+      "name": "抄底倾向",
+      "icon": "🎣",
+      "score": 30,
+      "level": "较弱",
+      "group": "行为模式"
+    },
+    "switch_rate": {
+      "name": "换股频率",
+      "icon": "🔄",
+      "score": 93,
+      "level": "偏低",
+      "group": "行为模式",
+      "detail": "持股15只"
+    },
+    "stop_loss": {
+      "name": "止损纪律",
+      "icon": "🛡️",
+      "score": 37,
+      "level": "较弱(30-50%)",
+      "group": "风险控制",
+      "detail": "20/53笔及时止损"
+    },
+    "take_profit": {
+      "name": "止盈节奏",
+      "icon": "💰",
+      "score": 71,
+      "level": "适度止盈",
+      "group": "风险控制"
+    },
+    "concentration": {
+      "name": "仓位集中度",
+      "icon": "🎯",
+      "score": 95,
+      "level": "适度分散",
+      "group": "风险控制",
+      "detail": "持仓15只，最大单票占比13%"
+    },
+    "risk_control": {
+      "name": "风控执行力",
+      "icon": "🔒",
+      "score": 53,
+      "level": "一般",
+      "group": "风险控制"
+    },
+    "drawdown_tolerance": {
+      "name": "回撤容忍度",
+      "icon": "📉",
+      "score": 45,
+      "level": "中等",
+      "group": "风险控制",
+      "detail": "平均亏损15.1%, 恐慌割肉17次, 深套(>-10%)24次"
+    },
+    "emotion_drive": {
+      "name": "情绪驱动系数",
+      "icon": "🎢",
+      "score": 30,
+      "level": "偏高",
+      "group": "心理特征"
+    },
+    "emotion_fragility": {
+      "name": "情绪脆弱度",
+      "icon": "💔",
+      "score": 60,
+      "level": "偏高",
+      "group": "心理特征"
+    },
+    "pnl_pattern": {
+      "name": "盈亏分布模式",
+      "icon": "📊",
+      "score": 40,
+      "level": "赚小亏大(危险)",
+      "group": "结果评估",
+      "detail": "盈亏比0.6:1"
+    },
+    "pnl_asymmetry": {
+      "name": "盈亏比不对称",
+      "icon": "⚖️",
+      "score": 40,
+      "level": "赢小亏大(危险)",
+      "group": "结果评估"
+    },
+    "info_dependency": {
+      "name": "信息依赖度",
+      "icon": "📡",
+      "score": 15,
+      "level": "极度依赖消息",
+      "group": "决策模式"
+    },
+    "social_influence": {
+      "name": "社交影响力",
+      "icon": "👥",
+      "score": 37,
+      "level": "跟风型",
+      "group": "决策模式"
+    },
+    "consistency_gap": {
+      "name": "知行合一度",
+      "icon": "🔮",
+      "score": 45,
+      "level": "有偏差(说到做不到)",
+      "group": "自我认知"
+    },
+    "intraday_ratio": {
+      "name": "日内交易占比",
+      "icon": "⏱️",
+      "score": 94,
+      "level": "隔夜为主",
+      "group": "交易节奏",
+      "detail": "日内交易13/217笔(6%)"
+    },
+    "overnight_ratio": {
+      "name": "隔夜持仓偏向",
+      "icon": "🌙",
+      "score": 90,
+      "level": "隔夜持仓偏好",
+      "group": "交易节奏"
+    },
+    "decision_speed": {
+      "name": "决策速度",
+      "icon": "🚀",
+      "score": 10,
+      "level": "冲动型(秒决定)",
+      "group": "行为模式"
+    },
+    "profit_behavior": {
+      "name": "盈利后行为",
+      "icon": "📈",
+      "score": 47,
+      "level": "盈利加仓型(激进)",
+      "group": "心理特征"
+    },
+    "loss_behavior": {
+      "name": "亏损后行为",
+      "icon": "📉",
+      "score": 42,
+      "level": "偏报复",
+      "group": "心理特征"
+    },
+    "win_rate_trend": {
+      "name": "胜率趋势",
+      "icon": "📊",
+      "score": 35,
+      "level": "小幅下滑",
+      "group": "结果评估"
+    }
+  },
+  "quotes": [
+    "追涨48 持仓95 止损37 情绪60 信息15 知行45（满分100）",
+    "镜子只照出你是谁，不评价对错。这不是评测，是描述。"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "total": 27,
+  "preset_count": 27,
+  "custom_count": 0,
+  "enriched_count": 27,
+  "last_updated": "2026-05-24T18:12:41.828362",
+  "masters": [
+    {
+      "name": "但斌",
+      "category": "国内价值派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "作手新一",
+      "category": "A股游资",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "保罗琼斯",
+      "category": "国际宏观",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "冯柳",
+      "category": "国内价值派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "卡拉曼",
+      "category": "国际困境",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "小鳄鱼",
+      "category": "A股游资",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "巴菲特",
+      "category": "国际价值派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "张磊",
+      "category": "国内价值派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "彼得林奇",
+      "category": "国际成长",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "徐翔",
+      "category": "A股游资",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "德鲁肯米勒",
+      "category": "国际宏观",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "方新侠",
+      "category": "A股游资",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "林园",
+      "category": "国内价值派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "格雷厄姆",
+      "category": "国际价值派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "段永平",
+      "category": "国内价值派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "炒股养家",
+      "category": "A股游资",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "王亚伟",
+      "category": "国内价值派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "章盟主",
+      "category": "A股游资",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "索罗斯",
+      "category": "国际宏观",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "芒格",
+      "category": "国际价值派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "葛卫东",
+      "category": "A股趋势派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "西蒙斯",
+      "category": "量化交易",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "赵老哥",
+      "category": "A股游资",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "达利欧",
+      "category": "国际宏观",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "邱国鹭",
+      "category": "国内价值派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "陈光明",
+      "category": "国内价值派",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    },
+    {
+      "name": "霍华德马克斯",
+      "category": "国际周期",
+      "source": "preset",
+      "has_enriched": true,
+      "added_at": ""
+    }
+  ]
+}

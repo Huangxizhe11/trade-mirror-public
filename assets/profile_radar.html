@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeMirror 交易人格画像</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif; background: #f5f5f7; color: #1d1d1f; line-height: 1.5; }
+  .tm-report { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+  .tm-header { text-align: center; margin-bottom: 28px; }
+  .tm-header h1 { font-size: 22px; font-weight: 600; color: #1d1d1f; }
+  .tm-score { font-size: 52px; font-weight: 700; color: #185FA5; margin: 8px 0; }
+  .tm-archetype { display: inline-block; padding: 5px 18px; border-radius: 20px; font-size: 14px; font-weight: 500; background: #E6F1FB; color: #185FA5; }
+  .tm-desc { font-size: 13px; color: #6e6e73; margin-top: 8px; }
+  .tm-grid { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+  .tm-panel { flex: 1; min-width: 280px; background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .tm-panel h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; color: #1d1d1f; }
+  .tm-radar { width: 100%; max-width: 380px; margin: 0 auto; }
+  .tm-dim { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 12px; }
+  .tm-dim-bar { flex: 1; height: 6px; border-radius: 3px; background: #e5e5ea; overflow: hidden; }
+  .tm-dim-fill { height: 100%; border-radius: 3px; transition: width 0.5s; }
+  .tm-dim-score { min-width: 28px; text-align: right; font-weight: 600; font-size: 11px; }
+  .tm-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .tm-badge { font-size: 11px; padding: 3px 10px; border-radius: 8px; border: 1px solid #e5e5ea; background: #fafafa; }
+  .tm-suggestions { margin-top: 16px; }
+  .tm-sug { padding: 10px 14px; margin: 6px 0; border-radius: 10px; font-size: 12px; border-left: 3px solid; background: #fff; }
+  .tm-tabs { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tm-tab { padding: 4px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; border: 1px solid #e5e5ea; background: #fafafa; color: #6e6e73; transition: all 0.2s; }
+  .tm-tab.active { background: #E6F1FB; border-color: #185FA5; color: #185FA5; }
+  .tm-tab:hover { border-color: #185FA5; }
+
+  /* 新增：大师对比卡片 */
+  .tm-master-card { display: flex; gap: 16px; padding: 14px; border-radius: 10px; background: #fafafa; margin: 8px 0; }
+  .tm-master-side { flex: 1; text-align: center; }
+  .tm-master-side h3 { font-size: 14px; margin-bottom: 6px; }
+  .tm-master-bar { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 11px; }
+  .tm-master-bar-fill { flex: 1; height: 5px; border-radius: 3px; background: #e5e5ea; overflow: hidden; }
+  .tm-master-bar-inner { height: 100%; border-radius: 3px; }
+  .tm-vs { display: flex; align-items: center; font-size: 20px; font-weight: 700; color: #ff9500; }
+
+  /* 新增：市场仪表盘 */
+  .tm-market-dash { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 10px; }
+  .tm-stop-light { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  .tm-stop-red { background: #FFE5E5; }
+  .tm-stop-yellow { background: #FFF3CD; }
+  .tm-stop-green { background: #D4EDDA; }
+
+  /* 新增：回撤分析 */
+  .tm-drawdown { padding: 12px; border-radius: 10px; background: #fafafa; }
+  .tm-drawdown-pattern { font-size: 20px; margin-bottom: 6px; }
+  .tm-drawdown-bar { height: 8px; border-radius: 4px; background: #e5e5ea; margin: 8px 0; overflow: hidden; }
+  .tm-drawdown-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #34c759, #ff9500, #ff3b30); }
+
+  /* 新增：镜子人对比 */
+  .tm-mirror { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .tm-mirror th { background: #f5f5f7; padding: 8px; text-align: left; font-weight: 600; }
+  .tm-mirror td { padding: 8px; border-bottom: 1px solid #f0f0f0; }
+  .tm-mirror .diverge { color: #ff3b30; font-weight: 600; }
+  .tm-mirror .align { color: #34c759; }
+
+  .tm-footer { text-align: center; font-size: 10px; color: #8e8e93; margin-top: 24px; padding: 12px 0; }
+</style>
+</head>
+<body>
+<div class="tm-report">
+
+  <!-- 头部：画像总览 -->
+  <div class="tm-header">
+    <h1>{{PROFILE_TITLE}}</h1>
+    <div class="tm-score">{{OVERALL_SCORE}}</div>
+    <div class="tm-archetype">{{ARCHETYPE_NAME}}</div>
+    <p class="tm-desc">{{ARCHETYPE_DESC}}</p>
+  </div>
+
+  <!-- 雷达图 + 维度详情 -->
+  <div class="tm-grid">
+    <div class="tm-panel">
+      <h2>📊 24 维雷达图</h2>
+      <div class="tm-radar">
+        <canvas id="radarCanvas" width="360" height="360"></canvas>
+      </div>
+    </div>
+    <div class="tm-panel">
+      <h2>📋 维度详情</h2>
+      <div class="tm-tabs">
+        <div class="tm-tab active" onclick="showGroup('all', this)">全部</div>
+        {{GROUP_TABS}}
+      </div>
+      <div id="dimList">{{DIMENSION_BARS}}</div>
+    </div>
+  </div>
+
+  <!-- 优势 / 待改进 -->
+  <div class="tm-grid">
+    <div class="tm-panel">
+      <h2>💪 优势维度</h2>
+      <div class="tm-badges">{{STRENGTH_TAGS}}</div>
+    </div>
+    <div class="tm-panel">
+      <h2>⚠️ 待改进维度</h2>
+      <div class="tm-badges">{{WEAKNESS_TAGS}}</div>
+    </div>
+  </div>
+
+  <!-- 市场仪表盘 -->
+  <div class="tm-grid">
+    <div class="tm-panel" style="flex:1">
+      <h2>📈 市场风格匹配</h2>
+      {{MARKET_DASHBOARD}}
+    </div>
+    <div class="tm-panel" style="flex:1">
+      <h2>📉 回撤行为分析</h2>
+      {{DRAWDOWN_SECTION}}
+    </div>
+  </div>
+
+  <!-- 大师对标 -->
+  <div class="tm-panel" style="margin-top:16px">
+    <h2>⚔️ 高手对标</h2>
+    {{MASTER_CARDS}}
+  </div>
+
+  <!-- 镜子人对比 -->
+  <div class="tm-panel" style="margin-top:16px">
+    <h2>🪞 镜子人对比</h2>
+    {{MIRROR_COMPARISON}}
+  </div>
+
+  <!-- 改进建议 -->
+  <div class="tm-suggestions" style="margin-top:16px">
+    <h2 style="font-size:15px;font-weight:600;margin-bottom:10px">📝 改进建议</h2>
+    {{SUGGESTIONS}}
+  </div>
+
+  <div class="tm-footer">
+    TradeMirror v2.4 · {{CREATED_AT}} · 仅供学习参考，不构成投资建议
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// CDN 兜底：Chart.js 未加载时显示文字版
+if (typeof Chart === 'undefined') {
+  document.addEventListener('DOMContentLoaded', function() {
+    var container = document.querySelector('.tm-radar');
+    if (container) {
+      var dims = {{RADAR_DATA}};
+      var html = '<div style="padding:12px;font-size:12px">';
+      dims.forEach(function(d) {
+        var color = d.score >= 70 ? '#34c759' : d.score >= 50 ? '#1677ff' : d.score >= 35 ? '#ff9500' : '#ff3b30';
+        html += '<div style="display:flex;align-items:center;gap:6px;margin:3px 0">';
+        html += '<span style="min-width:60px">' + d.name + '</span>';
+        html += '<div style="flex:1;height:6px;border-radius:3px;background:#e5e5ea;overflow:hidden"><div style="height:100%;width:' + d.score + '%;background:' + color + ';border-radius:3px"></div></div>';
+        html += '<span style="min-width:28px;text-align:right;font-weight:600;color:' + color + '">' + d.score + '</span>';
+        html += '</div>';
+      });
+      html += '</div>';
+      container.innerHTML = html;
+    }
+  });
+}
+</script>
+<script>
+(function() {
+  const dims = {{RADAR_DATA}};
+  const masterDims = {{RADAR_DATA_MASTER}};
+  const labels = dims.map(d => d.name);
+  const scores = dims.map(d => d.score);
+  const colors = dims.map(d => {
+    if (d.score >= 70) return '#34c759';
+    if (d.score >= 50) return '#1677ff';
+    if (d.score >= 35) return '#ff9500';
+    return '#ff3b30';
+  });
+
+  const datasets = [{
+    label: '你的画像',
+    data: scores,
+    backgroundColor: 'rgba(24,95,165,0.08)',
+    borderColor: '#185FA5',
+    borderWidth: 2,
+    pointBackgroundColor: colors,
+    pointRadius: 3,
+  }];
+
+  if (masterDims && masterDims.length > 0) {
+    datasets.push({
+      label: '最匹配大师',
+      data: masterDims.map(d => d.score),
+      backgroundColor: 'rgba(255,149,0,0.06)',
+      borderColor: '#ff9500',
+      borderWidth: 1.5,
+      borderDash: [4, 4],
+      pointBackgroundColor: '#ff9500',
+      pointRadius: 2,
+    });
+  }
+
+  const ctx = document.getElementById('radarCanvas').getContext('2d');
+  new Chart(ctx, {
+    type: 'radar',
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      scales: {
+        r: {
+          beginAtZero: true, max: 100,
+          ticks: { stepSize: 20, font: { size: 9 }, backdropColor: 'transparent' },
+          pointLabels: { font: { size: 9 } },
+          grid: { color: 'rgba(0,0,0,0.06)' },
+        }
+      },
+      plugins: {
+        legend: { display: datasets.length > 1, position: 'bottom', labels: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  window.showGroup = function(g, el) {
+    document.querySelectorAll('.tm-tab').forEach(t => t.classList.remove('active'));
+    (el || (typeof event !== 'undefined' ? event.target : null))?.classList.add('active');
+    document.querySelectorAll('[data-group]').forEach(e => {
+      e.style.display = (g === 'all' || e.dataset.group === g) ? '' : 'none';
+    });
+  };
+
+  // 维度条动画：从 0 增长到目标值
+  document.querySelectorAll('.tm-dim-fill').forEach(el => {
+    const target = el.style.width;
+    el.style.width = '0%';
+    requestAnimationFrame(() => { requestAnimationFrame(() => { el.style.width = target; }); });
+  });
+
+  // 停手信号灯动画
+  document.querySelectorAll('.tm-stop-light').forEach(el => {
+    el.style.transform = 'scale(0)';
+    setTimeout(() => { el.style.transition = 'transform 0.4s cubic-bezier(0.34,1.56,0.64,1)'; el.style.transform = 'scale(1)'; }, 200);
+  });
+})();
+</script>
+</body>
+</html>

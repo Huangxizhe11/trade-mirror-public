@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>TradeMirror 使用说明</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:#f8f9fb;color:#333;line-height:1.8;max-width:720px;margin:0 auto;padding:20px}
+h1{font-size:22px;font-weight:600;text-align:center;margin:20px 0 8px}
+h2{font-size:16px;font-weight:500;margin:24px 0 8px;padding-bottom:6px;border-bottom:1px solid #eee}
+h3{font-size:14px;font-weight:500;margin:12px 0 4px}
+p,li{font-size:13px}
+.card{background:#fff;border-radius:10px;padding:16px;margin:12px 0;border:0.5px solid #eee}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:8px;margin:2px}
+.tag-green{background:#EAF3DE;color:#3B6D11}
+.tag-blue{background:#E6F1FB;color:#185FA5}
+.tag-red{background:#FCEBEB;color:#A32D2D}
+.tag-amber{background:#FAEEDA;color:#854F0B}
+.step{display:flex;gap:12px;margin:8px 0;align-items:flex-start}
+.step-num{min-width:24px;height:24px;border-radius:12px;background:#185FA5;color:#fff;text-align:center;line-height:24px;font-size:12px;font-weight:500}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}
+td,th{padding:6px 10px;text-align:left;border-bottom:0.5px solid #eee}
+.feat-grid{display:flex;flex-wrap:wrap;gap:8px}
+.feat-item{flex:1;min-width:150px;background:#fff;border-radius:8px;padding:12px;border:0.5px solid #eee;text-align:center}
+.feat-icon{font-size:24px}
+.feat-name{font-size:12px;font-weight:500;margin:4px 0}
+.feat-desc{font-size:10px;color:#888}
+.footer{text-align:center;font-size:11px;color:#aaa;margin-top:32px}
+</style>
+</head>
+<body>
+
+<h1>TradeMirror — AI 个人交易教练</h1>
+<p style="text-align:center;font-size:12px;color:#888">不是帮你赚钱的 AI，是帮你认识自己的 AI</p>
+
+<div class="card">
+  <h2>这是什么</h2>
+  <p>TradeMirror 是一个 AI 交易复盘教练。它从你的交割单、聊天记录和行为数据中提取 24 个维度，构建你的交易人格画像。</p>
+  <p style="margin-top:8px">然后——它会告诉你：你是什么样的交易者、你跟巴菲特差在哪、今天市场适不适合你的风格、你嘴上说的纪律和手上做的交易差了多少。</p>
+  <p style="margin-top:8px"><b>不推荐股票，不预测涨跌。</b>TradeMirror 做的是帮你照镜子。</p>
+</div>
+
+<div class="card">
+  <h2>核心功能</h2>
+  <div class="feat-grid">
+    <div class="feat-item"><div class="feat-icon">🧬</div><div class="feat-name">24 维人格画像</div><div class="feat-desc">从交易数据中自动提取</div></div>
+    <div class="feat-item"><div class="feat-icon">📈</div><div class="feat-name">每日停手信号</div><div class="feat-desc">今天适不适合你的风格</div></div>
+    <div class="feat-item"><div class="feat-icon">⚔️</div><div class="feat-name">27 位大师对标</div><div class="feat-desc">你跟巴菲特/徐翔/索罗斯差在哪</div></div>
+    <div class="feat-item"><div class="feat-icon">🎯</div><div class="feat-name">大师教练模式</div><div class="feat-desc">让巴菲特亲自教你</div></div>
+    <div class="feat-item"><div class="feat-icon">🔮</div><div class="feat-name">知行偏差检测</div><div class="feat-desc">你说的 vs 你做的</div></div>
+    <div class="feat-item"><div class="feat-icon">📉</div><div class="feat-name">回撤行为分析</div><div class="feat-desc">你的恐慌阈值在哪</div></div>
+    <div class="feat-item"><div class="feat-icon">📊</div><div class="feat-name">行为回测热力图</div><div class="feat-desc">5 种市场下你的成绩单</div></div>
+    <div class="feat-item"><div class="feat-icon">🛡️</div><div class="feat-name">数据脱敏</div><div class="feat-desc">三级隐私保护，你的数据你说了算</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>怎么用</h2>
+
+  <h3>第一步：安装（1 分钟）</h3>
+  <p style="font-size:12px;color:#888;margin:4px 0">前提：Python 3 + WorkBuddy 已安装</p>
+  <div class="step"><div class="step-num">1</div><div>解压 trade-mirror-agent.zip</div></div>
+  <table>
+    <tr><td>Windows</td><td>找到 <code>%USERPROFILE%\.workbuddy\skills\</code> 目录（一般是 C:\Users\用户名\.workbuddy\skills），把 trade-mirror 文件夹放进去</td></tr>
+    <tr><td>Mac</td><td><code>unzip trade-mirror-agent.zip -d ~/.workbuddy/skills/</code></td></tr>
+  </table>
+  <div class="step"><div class="step-num">2</div><div>打开 WorkBuddy，说<b>"帮我复盘"</b></div></div>
+
+  <h3 style="margin-top:16px">第二步：导入数据（2 分钟）</h3>
+  <p>Agent 会引导你导入交割单。从你的券商 APP 里操作：</p>
+  <table>
+    <tr><td>华泰涨乐</td><td>交易 → 历史成交 → 导出 Excel</td></tr>
+    <tr><td>东方财富</td><td>交易 → 查询交割单 → 导出</td></tr>
+    <tr><td>同花顺</td><td>交易记录 → 导出</td></tr>
+    <tr><td>其他券商</td><td>找"历史成交"或"交割单" → 导出 CSV/Excel</td></tr>
+  </table>
+  <p>导出的文件拖进 WorkBuddy 就行。截图也可以。或者口述你的交易，Agent 帮你记录。</p>
+
+  <h3 style="margin-top:16px">第三步：日常使用</h3>
+  <p>以后打开 WorkBuddy，随便说一句就行了：</p>
+  <table>
+    <tr><td><span class="tag tag-blue">复盘</span></td><td>"帮我复盘今天的交易"</td></tr>
+    <tr><td><span class="tag tag-red">停手</span></td><td>"我今天适合交易吗"</td></tr>
+    <tr><td><span class="tag tag-amber">对标</span></td><td>"我跟巴菲特差在哪"</td></tr>
+    <tr><td><span class="tag tag-green">教练</span></td><td>"让巴菲特教我" / "换徐翔" / "退出教练模式"</td></tr>
+    <tr><td><span class="tag tag-blue">画像</span></td><td>"看看我的画像" / "我的交易风格是什么"</td></tr>
+    <tr><td><span class="tag tag-amber">大师</span></td><td>"列出所有大师" / "看看巴菲特的档案"</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>自动化（Agent 自己动）</h2>
+  <p>配置后 Agent 每天自动：</p>
+  <table>
+    <tr><td>08:30</td><td>晨报 + 停手判断（16引擎搜新闻 → 持仓动态 → 个性提醒 → 是否适合交易）</td></tr>
+    <tr><td>11:30</td><td>午间快报（上午涨跌 + 热点板块 + 涨停数，一句话）</td></tr>
+    <tr><td>15:00</td><td>收盘简报（全天涨跌 + 龙虎榜 + 北向资金，一句话）</td></tr>
+    <tr><td>18:00</td><td>完整复盘（扫描券商邮件 → 分析 → 推送报告）</td></tr>
+    <tr><td>每月 1 日</td><td>月度成长报告（画像对比 + 大师之路升级）</td></tr>
+    <tr><td>每周日</td><td>大师实战实力榜 — 模拟每位大师在本周市场的表现</td></tr>
+    <tr><td>每周日</td><td>自动清理旧报告 + Git 备份 + 微云同步</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>云同步与自动化（核心亮点）</h2>
+  <p>TradeMirror 深度集成腾讯云服务，数据自动流转，换电脑也能恢复：</p>
+  <table>
+    <tr><td><span class="tag tag-blue">QQ 邮箱</span></td><td>券商 APP → 邮件推送日结单 → QQ 邮箱 → Agent 自动解析</td></tr>
+    <tr><td><span class="tag tag-blue">微云</span></td><td>画像快照 + 报告自动加密备份，换电脑一键恢复</td></tr>
+    <tr><td><span class="tag tag-blue">腾讯文档</span></td><td>复盘报告同步，手机随时打开看</td></tr>
+    <tr><td><span class="tag tag-blue">乐享知识库</span></td><td>大师库 + 复盘日记云端存储，社区排行榜</td></tr>
+    <tr><td><span class="tag tag-blue">腾讯问卷</span></td><td>自动创建交易人格测评，扫码 3 分钟填完</td></tr>
+    <tr><td><span class="tag tag-blue">CNB Git</span></td><td>项目代码 + 大师库 + 题库自动备份</td></tr>
+  </table>
+  <p style="margin-top:8px;font-size:12px"><b>QQ 邮箱设置（一次，永久自动）：</b></p>
+  <table>
+    <tr><td>华泰涨乐</td><td>APP → 我的 → 设置 → 消息推送 → 邮件发送日结单 → 填 QQ 邮箱</td></tr>
+    <tr><td>东方财富</td><td>APP → 设置 → 账户管理 → 成交回报邮件 → 填 QQ 邮箱</td></tr>
+    <tr><td>中信信e投</td><td>APP → 我的 → 业务办理 → 对账单邮件 → 填 QQ 邮箱</td></tr>
+    <tr><td>国君君弘</td><td>设置 → 消息通知 → 邮件推送 → 填 QQ 邮箱</td></tr>
+  </table>
+  <p style="margin-top:8px;font-size:11px;color:#888">设置后每天收盘自动发邮件，Agent 自动扫描并复盘。不设置也可以随时拖文件。</p>
+  <p style="font-size:11px;color:#888">隐私保护：raw/ 文件夹（含真实股票代码）永不上传。云端数据上传前自动脱敏。</p>
+</div>
+
+<div class="card">
+  <h2>大师之路</h2>
+  <p>5 个成长等级，基于你的 24 维画像自动判断：</p>
+  <table>
+    <tr><td>🌱 萌新股民</td><td>开始认识自己的交易风格</td><td>自动解锁</td></tr>
+    <tr><td>📗 入门散户</td><td>止损率 > 40%</td><td>解锁停手信号</td></tr>
+    <tr><td>📘 纪律交易者</td><td>止损 > 55% 且情绪稳定</td><td>解锁高手对标</td></tr>
+    <tr><td>📙 游资学徒</td><td>止损 > 65% 且交易 > 100 笔</td><td>解锁社区排行榜</td></tr>
+    <tr><td>👑 独立猎手</td><td>止损 > 75% 且知行合一</td><td>解锁蒸馏——你的纪律变成 AI 分身</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>隐私</h2>
+  <p>首次启动时选择：</p>
+  <p><span class="tag tag-green">🟢 本地模式</span> 数据全在电脑上，不上传任何地方</p>
+  <p><span class="tag tag-blue">🔵 云端备份</span> 上传前自动脱敏（股票变匿名代号），保留行为模式</p>
+  <p><span class="tag tag-red">🟣 社区模式</span> 完全匿名后可参与排行榜和蒸馏</p>
+  <p style="margin-top:8px;font-size:11px;color:#888">随时可以说"改成本地模式"。raw/ 文件夹（原始交割单含真实股票代码）永远不会自动上传。</p>
+</div>
+
+<div class="card">
+  <h2>交易日志（越记越值钱）</h2>
+  <p>每次复盘后，Agent 会花 10 秒问你每笔交易的买卖理由：</p>
+  <p style="font-size:12px;margin:8px 0;padding:8px 12px;background:#f5f5f5;border-radius:8px">"📈 买入茅台 —— 为什么？ ① 技术面 ② 朋友推荐 ③ 看新闻 ④ 感觉要涨<br>📉 卖出五粮液 —— 为什么？ ① 止盈 ② 止损 ③ 恐慌 ④ 换股"</p>
+  <p>攒多了 Agent 会告诉你：</p>
+  <table>
+    <tr><td>50 笔后</td><td>买因分析——你 60% 交易是听群推荐买的</td></tr>
+    <tr><td>100 笔后</td><td>胜率交叉——技术面买入胜率 42%，跟风只有 18%</td></tr>
+    <tr><td>200 笔后</td><td>最优策略——Agent 告诉你哪种买入方式最适合你</td></tr>
+  </table>
+  <p style="font-size:11px;color:#888;margin-top:6px">不想记说"跳过"或"以后都别问"，Agent 不再追问。数据存 ~/TradeMirror/raw/。</p>
+</div>
+
+<div class="card">
+  <h2>交易体系 + 每日计划</h2>
+  <p><b>设定你的交易体系</b>（随时可以说）：</p>
+  <p style="font-size:12px;margin:8px 0;padding:8px 12px;background:#f5f5f5;border-radius:8px">"设定交易体系：单票不超过 30%，亏损 5% 止损，不追涨停板"</p>
+  <p>之后每次复盘和晨报都会对照你的体系检查——你设了"不追涨停板"结果追了，Agent 会指出来。</p>
+  <p style="margin-top:12px"><b>每日交易计划</b>（晨报最后问一句）：</p>
+  <p style="font-size:12px;margin:8px 0;padding:8px 12px;background:#f5f5f5;border-radius:8px">"今天的计划？" → "只看不操作" / "只做茅台" / "止损线 3%"</p>
+  <p>收盘复盘时 Agent 对照检查："早上你说只看不操作，结果操作了 3 笔。"</p>
+</div>
+
+<div class="card">
+  <h2>常见问题</h2>
+  <p><b>Q: 需要什么环境？</b><br>A: Python 3+ WorkBuddy。不需要数据库、不需要 API Key。</p>
+  <p><b>Q: 支持哪些券商？</b><br>A: 华泰、东方财富、中信、国泰君安、同花顺等。只要能导出 CSV/Excel 都支持。截图也行。</p>
+  <p><b>Q: 只有几笔交易能用吗？</b><br>A: 能。交易越少画像越粗糙，但 Agent 会标注置信度。50 笔以上开始可靠，200 笔以上数据完全接管。</p>
+  <p><b>Q: 怎么换电脑？</b><br>A: 云端模式的用户在微云有备份。本地模式用户说"恢复我的 TradeMirror"，Agent 从 CNB Git 仓库恢复代码和数据。</p>
+</div>
+
+<div class="footer">TradeMirror v2 · 仅供学习参考 · 不构成投资建议</div>
+
+</body>
+</html>

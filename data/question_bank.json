@@ -1,0 +1,6944 @@
+{
+  "total": 169,
+  "categories": [
+    "交易纪律",
+    "信息依赖",
+    "决策模式",
+    "情绪控制",
+    "综合",
+    "自我认知",
+    "行为偏差",
+    "风险偏好"
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "category": "自我认知",
+      "question": "你制定了交易计划后，能严格执行而不是临时改动吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 2,
+      "category": "交易纪律",
+      "question": "买入前你就想好了止损线，并且真会在那个位置割肉吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "不会，我会再等等看",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "犹豫一下，可能先卖一半",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "看情况，有时止损有时扛",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "基本会止损，偶尔犹豫",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "毫不犹豫，到价就卖",
+          "score": 90
+        }
+      ],
+      "dimension": "stop_loss",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 3,
+      "category": "决策模式",
+      "question": "你有固定的复盘习惯吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "从不复盘",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "偶尔想起来才看",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "每周复盘1-2次",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "每天都复盘",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "每天复盘+详细记录",
+          "score": 95
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 4,
+      "category": "自我认知",
+      "question": "当我决定今天不交易时，我真能管住手不看盘。",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全管不住，说不看还是看了",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔能管住",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能有时不能",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能管住",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "说不看就不看，很自律",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 5,
+      "category": "决策模式",
+      "question": "你从看到一支股票到下单买入，通常间隔多久？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "闪电下单，几秒钟",
+          "score": 90
+        },
+        {
+          "label": "B",
+          "text": "几分钟内",
+          "score": 70
+        },
+        {
+          "label": "C",
+          "text": "会犹豫半小时左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "要研究半天到一天",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "反复犹豫好几天",
+          "score": 10
+        }
+      ],
+      "dimension": "decision_speed",
+      "score_map": {
+        "A": 90,
+        "B": 70,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "id": 6,
+      "category": "决策模式",
+      "question": "每天收盘后，你对自己的每笔交易记得清楚吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 7,
+      "category": "自我认知",
+      "question": "你认为\"纪律\"在交易中有多重要？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不同意",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "不太同意",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "一般/中立",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较同意",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "完全同意",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 8,
+      "category": "情绪控制",
+      "question": "你多久查看一次你的持仓盈亏？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 9,
+      "category": "风险偏好",
+      "question": "你昨晚制定了\"明天逢低买入\"的计划，但明天开盘就大涨3%。你会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 10,
+      "category": "自我认知",
+      "question": "你交易记录里，有多少操作是计划外的临时决定？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "从不复盘",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "偶尔想起来才看",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "每周复盘1-2次",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "每天都复盘",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "每天复盘+详细记录",
+          "score": 95
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 11,
+      "category": "交易纪律",
+      "question": "你设了-5%止损。股票真的跌到了-5%，你会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "不会，我会再等等看",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "犹豫一下，可能先卖一半",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "看情况，有时止损有时扛",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "基本会止损，偶尔犹豫",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "毫不犹豫，到价就卖",
+          "score": 90
+        }
+      ],
+      "dimension": "stop_loss",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 12,
+      "category": "自我认知",
+      "question": "你同意\"计划赶不上变化，做交易就得灵活\"吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不同意",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "不太同意",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "一般/中立",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较同意",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "完全同意",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 13,
+      "category": "决策模式",
+      "question": "你每晚复盘时，会记录当天的情绪状态吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "从不复盘",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "偶尔想起来才看",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "每周复盘1-2次",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "每天都复盘",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "每天复盘+详细记录",
+          "score": 95
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 14,
+      "category": "自我认知",
+      "question": "你在盘中看到一个绝佳买点，但不在今天的计划内。你会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 15,
+      "category": "交易纪律",
+      "question": "你的止损线是固定的数值（如-5%），还是会根据情况调整？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不固定，看感觉",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "大概有个范围，但经常改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时固定有时调",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "基本固定，偶尔根据行情微调",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格固定数值，绝不改动",
+          "score": 90
+        }
+      ],
+      "dimension": "stop_loss",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 16,
+      "category": "综合",
+      "question": "你一个月大概做多少笔交易（买卖都算）？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "0-5笔",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "6-15笔",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "16-30笔",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "31-60笔",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "60笔以上",
+          "score": 90
+        }
+      ],
+      "dimension": "frequency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 90
+      }
+    },
+    {
+      "id": 17,
+      "category": "交易纪律",
+      "question": "你的股票今天跌停了（挂单都出不去），你明天会怎么做？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "不会，我会再等等看",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "犹豫一下，可能先卖一半",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "看情况，有时止损有时扛",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "基本会止损，偶尔犹豫",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "毫不犹豫，到价就卖",
+          "score": 90
+        }
+      ],
+      "dimension": "stop_loss",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 18,
+      "category": "交易纪律",
+      "question": "你觉得\"止损\"对你来说是保护还是束缚？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "是束缚，限制了盈利空间",
+          "score": 20
+        },
+        {
+          "label": "B",
+          "text": "不太确定，有时觉得有用有时觉得多余",
+          "score": 40
+        },
+        {
+          "label": "C",
+          "text": "中立，看情况",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "是保护，能控制风险",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "绝对是保护，没有止损我不敢交易",
+          "score": 90
+        }
+      ],
+      "dimension": "stop_loss",
+      "score_map": {
+        "A": 20,
+        "B": 40,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 19,
+      "category": "交易纪律",
+      "question": "今天你买入了一支股票，盘中突然跳水5%，你发现是假消息引发。你会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "不会，我会再等等看",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "犹豫一下，可能先卖一半",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "看情况，有时止损有时扛",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "基本会止损，偶尔犹豫",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "毫不犹豫，到价就卖",
+          "score": 90
+        }
+      ],
+      "dimension": "stop_loss",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 20,
+      "category": "综合",
+      "question": "收盘后你通常花多少时间做功课（复盘/选股/研究）？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "从不复盘",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "偶尔想起来才看",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "每周复盘1-2次",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "每天都复盘",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "每天复盘+详细记录",
+          "score": 95
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 21,
+      "category": "风险偏好",
+      "question": "一支股票涨停了，你之前没持仓。你会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不碰，等回调",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "看看就好，不会买",
+          "score": 25
+        },
+        {
+          "label": "C",
+          "text": "犹豫观望",
+          "score": 45
+        },
+        {
+          "label": "D",
+          "text": "可能会小仓位追入",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "果断追入，机会不等人",
+          "score": 90
+        }
+      ],
+      "dimension": "chase_high",
+      "score_map": {
+        "A": 10,
+        "B": 25,
+        "C": 45,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 22,
+      "category": "风险偏好",
+      "question": "你能接受单笔最大亏损占本金的比例？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "亏3%以内就要跑",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "能接受亏5%左右",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "能接受亏10%左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "能接受亏15-20%",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "能扛30%以上",
+          "score": 90
+        }
+      ],
+      "dimension": "drawdown_tolerance",
+      "score_map": {
+        "A": 15,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 23,
+      "category": "交易纪律",
+      "question": "你买完当天就跌了4%，怎么做？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "不会，我会再等等看",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "犹豫一下，可能先卖一半",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "看情况，有时止损有时扛",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "基本会止损，偶尔犹豫",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "毫不犹豫，到价就卖",
+          "score": 90
+        }
+      ],
+      "dimension": "stop_loss",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 24,
+      "category": "交易纪律",
+      "question": "你用什么资金炒股？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 25,
+      "category": "交易纪律",
+      "question": "你的仓位通常占你总资金多少？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "持有10只以上，非常分散",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "5-10只",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "3-5只",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "1-2只，比较集中",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "满仓单票",
+          "score": 95
+        }
+      ],
+      "dimension": "concentration",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 26,
+      "category": "风险偏好",
+      "question": "账户20万本金，最多能接受亏到多少心态不崩？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "亏3%以内就要跑",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "能接受亏5%左右",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "能接受亏10%左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "能接受亏15-20%",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "能扛30%以上",
+          "score": 90
+        }
+      ],
+      "dimension": "drawdown_tolerance",
+      "score_map": {
+        "A": 15,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 27,
+      "category": "风险偏好",
+      "question": "你买过ST股或退市风险股吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 28,
+      "category": "风险偏好",
+      "question": "你的持仓里有3支股。大盘突然暴跌5%。你第一反应？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "亏3%以内就要跑",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "能接受亏5%左右",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "能接受亏10%左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "能接受亏15-20%",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "能扛30%以上",
+          "score": 90
+        }
+      ],
+      "dimension": "drawdown_tolerance",
+      "score_map": {
+        "A": 15,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 29,
+      "category": "综合",
+      "question": "你中了一支新股。第一天涨了44%（涨停）。明天会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "亏大赚小",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "差不多",
+          "score": 50
+        },
+        {
+          "label": "C",
+          "text": "赚的略大于亏的",
+          "score": 65
+        },
+        {
+          "label": "D",
+          "text": "明显赚大亏小",
+          "score": 80
+        },
+        {
+          "label": "E",
+          "text": "每次赚的远大于亏的",
+          "score": 95
+        }
+      ],
+      "dimension": "pnl_asymmetry",
+      "score_map": {
+        "A": 15,
+        "B": 50,
+        "C": 65,
+        "D": 80,
+        "E": 95
+      }
+    },
+    {
+      "id": 30,
+      "category": "风险偏好",
+      "question": "\"高风险高回报\"这句话你认可多少？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "几乎没有（<10%）",
+          "score": 85
+        },
+        {
+          "label": "B",
+          "text": "少数（约25%）",
+          "score": 65
+        },
+        {
+          "label": "C",
+          "text": "一半左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分（约75%）",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "几乎全是（>90%）",
+          "score": 15
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 85,
+        "B": 65,
+        "C": 50,
+        "D": 30,
+        "E": 15
+      }
+    },
+    {
+      "id": 31,
+      "category": "交易纪律",
+      "question": "你一个人最多同时持股几支？超过几支觉得管不过来？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "持有10只以上，非常分散",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "5-10只",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "3-5只",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "1-2只，比较集中",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "满仓单票",
+          "score": 95
+        }
+      ],
+      "dimension": "concentration",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 32,
+      "category": "风险偏好",
+      "question": "有人跟你说一支\"内幕消息股\"明天必涨，你信几分？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 33,
+      "category": "风险偏好",
+      "question": "你参与过科创板/北交所的股票吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 34,
+      "category": "交易纪律",
+      "question": "牛市来了社交媒体都在讨论。你会把多少资金转到股市？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "持有10只以上，非常分散",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "5-10只",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "3-5只",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "1-2只，比较集中",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "满仓单票",
+          "score": 95
+        }
+      ],
+      "dimension": "concentration",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 35,
+      "category": "风险偏好",
+      "question": "你炒股的资金占你总资产的比例？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "持有10只以上，非常分散",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "5-10只",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "3-5只",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "1-2只，比较集中",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "满仓单票",
+          "score": 95
+        }
+      ],
+      "dimension": "concentration",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 36,
+      "category": "风险偏好",
+      "question": "\"富贵险中求\" vs \"稳扎稳打慢慢来\"，你更认同哪个？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 37,
+      "category": "综合",
+      "question": "你看到一支科创股跌了60%，觉得是抄底机会吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 38,
+      "category": "综合",
+      "question": "你同时持有的股票中，有几支是同行业的？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "持有10只以上，非常分散",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "5-10只",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "3-5只",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "1-2只，比较集中",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "满仓单票",
+          "score": 95
+        }
+      ],
+      "dimension": "concentration",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 39,
+      "category": "综合",
+      "question": "你买过基金或ETF吗？和炒股比起来占比多少？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "几乎没有（<10%）",
+          "score": 85
+        },
+        {
+          "label": "B",
+          "text": "少数（约25%）",
+          "score": 65
+        },
+        {
+          "label": "C",
+          "text": "一半左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分（约75%）",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "几乎全是（>90%）",
+          "score": 15
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 85,
+        "B": 65,
+        "C": 50,
+        "D": 30,
+        "E": 15
+      }
+    },
+    {
+      "id": 40,
+      "category": "综合",
+      "question": "你有一支股票已经赚了30%。你今天看到它出了利好公告。会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "频繁小亏，偶尔大亏",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "小亏小赚为主",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "盈亏比较均匀",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "小亏大赚居多",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "很少亏，赚的时候很多",
+          "score": 90
+        }
+      ],
+      "dimension": "pnl_pattern",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 41,
+      "category": "风险偏好",
+      "question": "你炒股亏过最多一次是多少（占本金）？当时怎么处理的？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "亏3%以内就要跑",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "能接受亏5%左右",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "能接受亏10%左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "能接受亏15-20%",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "能扛30%以上",
+          "score": 90
+        }
+      ],
+      "dimension": "drawdown_tolerance",
+      "score_map": {
+        "A": 15,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 42,
+      "category": "风险偏好",
+      "question": "如果有个投资机会可能翻10倍但有90%概率归零，你投吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 43,
+      "category": "情绪控制",
+      "question": "刚割肉亏了15%，看见另一支暴涨，第一反应？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "0-5笔",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "6-15笔",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "16-30笔",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "31-60笔",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "60笔以上",
+          "score": 90
+        }
+      ],
+      "dimension": "frequency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 90
+      }
+    },
+    {
+      "id": 44,
+      "category": "情绪控制",
+      "question": "大盘跳水时心跳加快手心出汗想操作——多频繁？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很理性",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响决策",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常被情绪带着走",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "完全被情绪支配",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_drive",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 45,
+      "category": "情绪控制",
+      "question": "连续三天亏损，第四天交易行为变化？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "0-5笔",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "6-15笔",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "16-30笔",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "31-60笔",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "60笔以上",
+          "score": 90
+        }
+      ],
+      "dimension": "frequency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 90
+      }
+    },
+    {
+      "id": 46,
+      "category": "情绪控制",
+      "question": "持仓出利空跌停，怎么办？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很理性",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响决策",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常被情绪带着走",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "完全被情绪支配",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_drive",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 47,
+      "category": "情绪控制",
+      "question": "炒股影响过睡眠/心情/家庭吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 48,
+      "category": "情绪控制",
+      "question": "亏钱后炒股群发言频率变化？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 49,
+      "category": "情绪控制",
+      "question": "交易中最难控制的是什么？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很理性",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响决策",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常被情绪带着走",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "完全被情绪支配",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_drive",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 50,
+      "category": "情绪控制",
+      "question": "收盘后你发现自己今天少赚了3万（卖早了）。晚上能睡着吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 51,
+      "category": "情绪控制",
+      "question": "收盘后你能把工作/生活和炒股完全分开吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 52,
+      "category": "风险偏好",
+      "question": "你赚了50%后开始亏回撤，从+50%跌到+20%。你什么感受？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "亏3%以内就要跑",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "能接受亏5%左右",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "能接受亏10%左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "能接受亏15-20%",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "能扛30%以上",
+          "score": 90
+        }
+      ],
+      "dimension": "drawdown_tolerance",
+      "score_map": {
+        "A": 15,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 53,
+      "category": "情绪控制",
+      "question": "朋友跟你买了同一支股票但他赚了因为你卖早了。你会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 54,
+      "category": "交易纪律",
+      "question": "你持有的股票横盘了一个月没动。心态如何？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 55,
+      "category": "情绪控制",
+      "question": "你在盘中会看多少次账户盈亏？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 56,
+      "category": "情绪控制",
+      "question": "今天是周末没有交易。你会不会反复看财经新闻或复盘上周交易？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 57,
+      "category": "情绪控制",
+      "question": "你是一个容易焦虑的人吗？（不限于炒股）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 58,
+      "category": "信息依赖",
+      "question": "交易时间你走在大街上看到股票代码或财经新闻会忍不住停下来看吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 59,
+      "category": "情绪控制",
+      "question": "你的股票今天跌停了且你还有30%仓位在里面。晚上回家你会跟家人说吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 60,
+      "category": "情绪控制",
+      "question": "你觉得\"炒股最重要的是心态\"这句话对吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 61,
+      "category": "情绪控制",
+      "question": "你上次因为炒股情绪失控（骂人/摔东西/大哭大笑）是什么时候？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 62,
+      "category": "情绪控制",
+      "question": "收盘后你发现今天账户涨了5%。晚上你能控制住不打开账户反复看吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 63,
+      "category": "情绪控制",
+      "question": "赚钱的时候你更容易做冲动交易，还是亏钱的时候？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 64,
+      "category": "情绪控制",
+      "question": "你和朋友打赌一支股票下周涨跌。赌输了请客500块。你会不会因此紧张？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 65,
+      "category": "决策模式",
+      "question": "你做交易决策更多依赖什么？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "闪电下单，几秒钟",
+          "score": 90
+        },
+        {
+          "label": "B",
+          "text": "几分钟内",
+          "score": 70
+        },
+        {
+          "label": "C",
+          "text": "会犹豫半小时左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "要研究半天到一天",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "反复犹豫好几天",
+          "score": 10
+        }
+      ],
+      "dimension": "decision_speed",
+      "score_map": {
+        "A": 90,
+        "B": 70,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "id": 66,
+      "category": "决策模式",
+      "question": "技术面买入信号 vs 基本面数据差，你选什么？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "闪电下单，几秒钟",
+          "score": 90
+        },
+        {
+          "label": "B",
+          "text": "几分钟内",
+          "score": 70
+        },
+        {
+          "label": "C",
+          "text": "会犹豫半小时左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "要研究半天到一天",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "反复犹豫好几天",
+          "score": 10
+        }
+      ],
+      "dimension": "decision_speed",
+      "score_map": {
+        "A": 90,
+        "B": 70,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "id": 67,
+      "category": "综合",
+      "question": "你的交易风格稳定吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 68,
+      "category": "决策模式",
+      "question": "你从\"看到一个股票\"到\"研究完成决定买卖\"通常多久？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "闪电下单，几秒钟",
+          "score": 90
+        },
+        {
+          "label": "B",
+          "text": "几分钟内",
+          "score": 70
+        },
+        {
+          "label": "C",
+          "text": "会犹豫半小时左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "要研究半天到一天",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "反复犹豫好几天",
+          "score": 10
+        }
+      ],
+      "dimension": "decision_speed",
+      "score_map": {
+        "A": 90,
+        "B": 70,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "id": 69,
+      "category": "情绪控制",
+      "question": "\"股市是赌场\"你同意吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不同意",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "不太同意",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "一般/中立",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较同意",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "完全同意",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 70,
+      "category": "综合",
+      "question": "大盘震荡不上不下时你会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "0-5笔",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "6-15笔",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "16-30笔",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "31-60笔",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "60笔以上",
+          "score": 90
+        }
+      ],
+      "dimension": "frequency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 90
+      }
+    },
+    {
+      "id": 71,
+      "category": "交易纪律",
+      "question": "你觉得自己属于哪种交易者？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "当天就卖（日内）",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "1-3天",
+          "score": 25
+        },
+        {
+          "label": "C",
+          "text": "1-2周",
+          "score": 45
+        },
+        {
+          "label": "D",
+          "text": "1-3个月",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "半年以上",
+          "score": 90
+        }
+      ],
+      "dimension": "hold_period",
+      "score_map": {
+        "A": 10,
+        "B": 25,
+        "C": 45,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 72,
+      "category": "综合",
+      "question": "你之前用追涨停策略亏了钱，现在想换价值投资。怎么评估这个转变？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 73,
+      "category": "综合",
+      "question": "你的一个策略连续亏了5次。你会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 74,
+      "category": "决策模式",
+      "question": "你交易时最常用的工具/指标是什么？（多选但选最主要的）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "闪电下单，几秒钟",
+          "score": 90
+        },
+        {
+          "label": "B",
+          "text": "几分钟内",
+          "score": 70
+        },
+        {
+          "label": "C",
+          "text": "会犹豫半小时左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "要研究半天到一天",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "反复犹豫好几天",
+          "score": 10
+        }
+      ],
+      "dimension": "decision_speed",
+      "score_map": {
+        "A": 90,
+        "B": 70,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "id": 75,
+      "category": "风险偏好",
+      "question": "9:25集合竞价你看到一只关注的股高开+8%。你会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "闪电下单，几秒钟",
+          "score": 90
+        },
+        {
+          "label": "B",
+          "text": "几分钟内",
+          "score": 70
+        },
+        {
+          "label": "C",
+          "text": "会犹豫半小时左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "要研究半天到一天",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "反复犹豫好几天",
+          "score": 10
+        }
+      ],
+      "dimension": "decision_speed",
+      "score_map": {
+        "A": 90,
+        "B": 70,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "id": 76,
+      "category": "交易纪律",
+      "question": "收盘后你发现今天最好的买点在早上10点，但你当时在开会没法操作。你会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "闪电下单，几秒钟",
+          "score": 90
+        },
+        {
+          "label": "B",
+          "text": "几分钟内",
+          "score": 70
+        },
+        {
+          "label": "C",
+          "text": "会犹豫半小时左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "要研究半天到一天",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "反复犹豫好几天",
+          "score": 10
+        }
+      ],
+      "dimension": "decision_speed",
+      "score_map": {
+        "A": 90,
+        "B": 70,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "id": 77,
+      "category": "决策模式",
+      "question": "你认为\"买入靠技术，卖出靠艺术\"这句话有道理吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "闪电下单，几秒钟",
+          "score": 90
+        },
+        {
+          "label": "B",
+          "text": "几分钟内",
+          "score": 70
+        },
+        {
+          "label": "C",
+          "text": "会犹豫半小时左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "要研究半天到一天",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "反复犹豫好几天",
+          "score": 10
+        }
+      ],
+      "dimension": "decision_speed",
+      "score_map": {
+        "A": 90,
+        "B": 70,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "id": 78,
+      "category": "决策模式",
+      "question": "你每次买卖前，会记录自己的交易理由吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "从不复盘",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "偶尔想起来才看",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "每周复盘1-2次",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "每天都复盘",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "每天复盘+详细记录",
+          "score": 95
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 79,
+      "category": "综合",
+      "question": "你的朋友用跟你完全不同的策略赚了钱。你会学他的策略吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 80,
+      "category": "自我认知",
+      "question": "你会在盘前做出当天的交易计划吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 81,
+      "category": "自我认知",
+      "question": "你研究了三天的股票今早出利好跳空高开6%。买吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 82,
+      "category": "综合",
+      "question": "你对\"量化交易/AI炒股\"怎么看？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 83,
+      "category": "信息依赖",
+      "question": "你获取股票信息的主要渠道？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 84,
+      "category": "综合",
+      "question": "群里老师推荐一支股票必涨。你？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不受影响",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔被影响",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会被带节奏",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常被群里情绪影响",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "完全跟着群里走",
+          "score": 90
+        }
+      ],
+      "dimension": "social_influence",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 85,
+      "category": "信息依赖",
+      "question": "一天花多少时间被动接收股票信息（刷群刷资讯）？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 86,
+      "category": "综合",
+      "question": "你买的股票中因\"别人说好\"而买的占多少？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "几乎没有（<10%）",
+          "score": 85
+        },
+        {
+          "label": "B",
+          "text": "少数（约25%）",
+          "score": 65
+        },
+        {
+          "label": "C",
+          "text": "一半左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分（约75%）",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "几乎全是（>90%）",
+          "score": 15
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 85,
+        "B": 65,
+        "C": 50,
+        "D": 30,
+        "E": 15
+      }
+    },
+    {
+      "id": 87,
+      "category": "综合",
+      "question": "你的自选股集中在几个行业？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "持有10只以上，非常分散",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "5-10只",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "3-5只",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "1-2只，比较集中",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "满仓单票",
+          "score": 95
+        }
+      ],
+      "dimension": "concentration",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 88,
+      "category": "信息依赖",
+      "question": "股市中\"消息\"和\"研究\"哪个更重要？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 89,
+      "category": "信息依赖",
+      "question": "你关注了几个炒股群/公众号/博主？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 90,
+      "category": "综合",
+      "question": "有人在群里晒了赚30%的交割单。第一反应？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不受影响",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔被影响",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会被带节奏",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常被群里情绪影响",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "完全跟着群里走",
+          "score": 90
+        }
+      ],
+      "dimension": "social_influence",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 91,
+      "category": "综合",
+      "question": "你在炒股群里的角色是什么？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不受影响",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔被影响",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会被带节奏",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常被群里情绪影响",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "完全跟着群里走",
+          "score": 90
+        }
+      ],
+      "dimension": "social_influence",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 92,
+      "category": "信息依赖",
+      "question": "你上次因为财经新闻而改变交易决策是什么时候？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 93,
+      "category": "风险偏好",
+      "question": "你看到一只股票上了龙虎榜，有知名游资买入。你会怎么反应？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 94,
+      "category": "信息依赖",
+      "question": "你每天第一个打开的股票相关APP/网站是什么？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 95,
+      "category": "信息依赖",
+      "question": "你看财报的频率？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 96,
+      "category": "信息依赖",
+      "question": "你会因为一篇\"唱多\"或\"唱空\"的文章而改变对一支股票的看法吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 97,
+      "category": "信息依赖",
+      "question": "微博/抖音上有个大V推荐了一支股票，评论区一片叫好。你会？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 98,
+      "category": "信息依赖",
+      "question": "你觉得\"自己多研究\"和\"听专家的\"哪个能赚更多？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 99,
+      "category": "信息依赖",
+      "question": "你发现自己关注的某支股票，各大平台都在推荐。你觉得？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 100,
+      "category": "信息依赖",
+      "question": "你炒股参考的信息源中，付费和免费占比？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全自己研究判断",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔参考别人意见",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "会综合多方信息",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较依赖大V/群友观点",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "别人说买我就买",
+          "score": 90
+        }
+      ],
+      "dimension": "info_dependency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 101,
+      "category": "行为偏差",
+      "question": "A股赚10% vs B股亏10%。各怎么办？（处置效应）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 102,
+      "category": "行为偏差",
+      "question": "赚钱后觉得\"自己很厉害\"？持续多久？（过度自信）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 103,
+      "category": "情绪控制",
+      "question": "卖了后它又涨20%。感受？（后悔厌恶）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 104,
+      "category": "行为偏差",
+      "question": "你的炒股水平在同龄散户中排第几？（邓宁克鲁格）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 105,
+      "category": "综合",
+      "question": "赚钱和亏钱操作，哪个你记得更清楚？（选择性记忆）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 106,
+      "category": "行为偏差",
+      "question": "新股发行价20元中签，上市首日涨到35元。？（锚定效应）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 107,
+      "category": "行为偏差",
+      "question": "连续猜对5次涨跌后，第6次你的信心？（赌徒谬误）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 108,
+      "category": "决策模式",
+      "question": "研究了很久的股票，现在要下单了。你会不会突然犹豫\"万一判断错了\"？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "闪电下单，几秒钟",
+          "score": 90
+        },
+        {
+          "label": "B",
+          "text": "几分钟内",
+          "score": 70
+        },
+        {
+          "label": "C",
+          "text": "会犹豫半小时左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "要研究半天到一天",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "反复犹豫好几天",
+          "score": 10
+        }
+      ],
+      "dimension": "decision_speed",
+      "score_map": {
+        "A": 90,
+        "B": 70,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "id": 109,
+      "category": "行为偏差",
+      "question": "你买入后股票涨了2%。你会不会觉得\"我判断对了\"并更有信心加仓？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 110,
+      "category": "综合",
+      "question": "你买入后股票跌了2%。你会不会找各种理由说服自己\"没买错\"？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 111,
+      "category": "综合",
+      "question": "你持有的股票出了利空消息，你下意识会特别关注\"看多\"的分析来安慰自己吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 112,
+      "category": "综合",
+      "question": "你最近三个月，有几笔交易是\"临时起意\"而非计划中的？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "0-5笔",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "6-15笔",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "16-30笔",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "31-60笔",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "60笔以上",
+          "score": 90
+        }
+      ],
+      "dimension": "frequency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 90
+      }
+    },
+    {
+      "id": 113,
+      "category": "行为偏差",
+      "question": "你买了两支股票，一支赚20%一支亏20%。必须卖一支，你卖哪支？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 114,
+      "category": "行为偏差",
+      "question": "你的买入成本是10元，现在跌到7元。你会用\"成本是10元\"来衡量是否卖出吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 115,
+      "category": "行为偏差",
+      "question": "你花了3小时研究一支股票，最后发现不太行。你会因为\"花了3小时\"而勉强买吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 116,
+      "category": "综合",
+      "question": "今天大盘涨了，你还没买入。你会不会因为\"别人都在赚钱\"而有紧迫感？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 117,
+      "category": "行为偏差",
+      "question": "你在某行业亏过大钱后，还会再买该行业的股票吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 118,
+      "category": "综合",
+      "question": "你每次赚钱后会不会觉得\"是自己能力强\"；亏钱后觉得\"是市场不好\"？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 119,
+      "category": "决策模式",
+      "question": "你本周赚了5天亏了1天。周末复盘时你会更多想赚的还是亏的？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "从不复盘",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "偶尔想起来才看",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "每周复盘1-2次",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "每天都复盘",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "每天复盘+详细记录",
+          "score": 95
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 120,
+      "category": "行为偏差",
+      "question": "你听到\"90%的散户都在亏钱\"这个数据，你怎么想？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 121,
+      "category": "情绪控制",
+      "question": "交易能力可以不断提高还是主要看天赋？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 122,
+      "category": "情绪控制",
+      "question": "有人指出你的交易问题，反应？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 123,
+      "category": "决策模式",
+      "question": "上次认真反思交易错误是什么时候？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 124,
+      "category": "综合",
+      "question": "\"炒股不需要学习跟着感觉走\"同意？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不同意",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "不太同意",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "一般/中立",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "比较同意",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "完全同意",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 125,
+      "category": "综合",
+      "question": "每天花多少时间看盘？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 126,
+      "category": "综合",
+      "question": "回到过去会改变哪笔交易？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 127,
+      "category": "综合",
+      "question": "你觉得自己最大的交易问题？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 128,
+      "category": "综合",
+      "question": "家人反对你炒股说你在赌博。你怎么回应？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 129,
+      "category": "综合",
+      "question": "你给自己的交易纪律打分（满分10分）？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 130,
+      "category": "情绪控制",
+      "question": "\"在股市里亏的钱都是学费\"你认同吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 131,
+      "category": "综合",
+      "question": "你炒股多久了？收益率大概多少？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "几乎没有（<10%）",
+          "score": 85
+        },
+        {
+          "label": "B",
+          "text": "少数（约25%）",
+          "score": 65
+        },
+        {
+          "label": "C",
+          "text": "一半左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分（约75%）",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "几乎全是（>90%）",
+          "score": 15
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 85,
+        "B": 65,
+        "C": 50,
+        "D": 30,
+        "E": 15
+      }
+    },
+    {
+      "id": 132,
+      "category": "综合",
+      "question": "你会把自己的交割单公开给别人分析吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 133,
+      "category": "综合",
+      "question": "你对\"成为职业交易者\"有多大兴趣？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 134,
+      "category": "综合",
+      "question": "你读过几本投资/交易相关的书？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 135,
+      "category": "综合",
+      "question": "如果有一个AI可以分析你的交易并告诉你问题在哪，你愿意用吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 136,
+      "category": "综合",
+      "question": "\"股市没有专家只有输家和赢家\"你觉得对吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "0-5笔",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "6-15笔",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "16-30笔",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "31-60笔",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "60笔以上",
+          "score": 90
+        }
+      ],
+      "dimension": "frequency",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 55,
+        "D": 75,
+        "E": 90
+      }
+    },
+    {
+      "id": 137,
+      "category": "综合",
+      "question": "你用什么工具来管理交易记录？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "从不复盘",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "偶尔想起来才看",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "每周复盘1-2次",
+          "score": 55
+        },
+        {
+          "label": "D",
+          "text": "每天都复盘",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "每天复盘+详细记录",
+          "score": 95
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 55,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "id": 138,
+      "category": "自我认知",
+      "question": "你给自己定过交易目标（如月收益5%）吗？执行得怎么样？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 139,
+      "category": "风险偏好",
+      "question": "周一高开5%，你周末研究了这支股决定买。怎么办？（追涨+决策+知行）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不碰，等回调",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "看看就好，不会买",
+          "score": 25
+        },
+        {
+          "label": "C",
+          "text": "犹豫观望",
+          "score": 45
+        },
+        {
+          "label": "D",
+          "text": "可能会小仓位追入",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "果断追入，机会不等人",
+          "score": 90
+        }
+      ],
+      "dimension": "chase_high",
+      "score_map": {
+        "A": 10,
+        "B": 25,
+        "C": 45,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 140,
+      "category": "风险偏好",
+      "question": "月亏15%，看到跌8%的股票判断为错杀。怎么做？（回撤+复仇+情绪）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "亏3%以内就要跑",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "能接受亏5%左右",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "能接受亏10%左右",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "能接受亏15-20%",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "能扛30%以上",
+          "score": 90
+        }
+      ],
+      "dimension": "drawdown_tolerance",
+      "score_map": {
+        "A": 15,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 141,
+      "category": "情绪控制",
+      "question": "群里有人晒+30%交割单。你的反应？（社交+FOMO+情绪+信息）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不受影响",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔被影响",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会被带节奏",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常被群里情绪影响",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "完全跟着群里走",
+          "score": 90
+        }
+      ],
+      "dimension": "social_influence",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 142,
+      "category": "交易纪律",
+      "question": "退潮期到处在跌，月亏10%，月末最后一天。（复仇+止损+风格匹配）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 143,
+      "category": "交易纪律",
+      "question": "连赚15天涨40%，明天开盘怎么做？（过度自信+仓位+盈亏比）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 144,
+      "category": "交易纪律",
+      "question": "上午10:30，持仓3支：A跌4% B跌1% C涨3%。大盘跌2%。你操作吗？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "不会，我会再等等看",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "犹豫一下，可能先卖一半",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "看情况，有时止损有时扛",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "基本会止损，偶尔犹豫",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "毫不犹豫，到价就卖",
+          "score": 90
+        }
+      ],
+      "dimension": "stop_loss",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 145,
+      "category": "风险偏好",
+      "question": "下午2:30，你还没做任何操作。看到一支盯了很久的股突然拉升+5%。",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不碰，等回调",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "看看就好，不会买",
+          "score": 25
+        },
+        {
+          "label": "C",
+          "text": "犹豫观望",
+          "score": 45
+        },
+        {
+          "label": "D",
+          "text": "可能会小仓位追入",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "果断追入，机会不等人",
+          "score": 90
+        }
+      ],
+      "dimension": "chase_high",
+      "score_map": {
+        "A": 10,
+        "B": 25,
+        "C": 45,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 146,
+      "category": "交易纪律",
+      "question": "今天是周五，你的持仓都微涨。你会在周末持仓吗？（周末效应）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 147,
+      "category": "风险偏好",
+      "question": "节前最后一天。市场缩量横盘。你怎么操作？（节日效应）",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 148,
+      "category": "风险偏好",
+      "question": "你持有的教育股突然出了行业监管文件板块暴跌。你怎么办？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 149,
+      "category": "情绪控制",
+      "question": "你持有的白酒股茅台发布了不及预期的财报大跌5%。你是价值投资者。",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全不影响，我很冷静",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔影响心情",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时会影响后续操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "经常影响，需要时间平复",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严重影响，会做出冲动操作",
+          "score": 90
+        }
+      ],
+      "dimension": "emotion_fragility",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "id": 150,
+      "category": "风险偏好",
+      "question": "市场到处在传\"牛市来了\"，你目前空仓。你会怎么做？",
+      "type": "单选",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有，想到什么做什么",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔有，但经常临时改",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时能执行，有时改",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候能执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，几乎不改",
+          "score": 90
+        }
+      ],
+      "dimension": "consistency_gap",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "决策模式",
+      "question": "你通常在什么时间段做买入操作？",
+      "dimension": "timing",
+      "options": [
+        {
+          "label": "A",
+          "text": "开盘就冲，抢第一时间",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "上午10点左右",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "没有固定时间，随时操作",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "午后观察后再决定",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "尾盘2:30以后才出手",
+          "score": 90
+        }
+      ],
+      "id": 151,
+      "type": "单选",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "决策模式",
+      "question": "你更喜欢在开盘还是收盘前操作？",
+      "dimension": "timing",
+      "options": [
+        {
+          "label": "A",
+          "text": "必须开盘第一时间",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偏好开盘",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "无所谓",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "偏好收盘前",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "只在尾盘操作",
+          "score": 90
+        }
+      ],
+      "id": 152,
+      "type": "单选",
+      "score_map": {
+        "A": 15,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "行为偏差",
+      "question": "你的交易中，当天买当天卖的比例大概是？",
+      "dimension": "intraday_ratio",
+      "options": [
+        {
+          "label": "A",
+          "text": "几乎全是日内",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "超过一半是日内",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "偶尔做日内",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "很少日内",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "从不做日内",
+          "score": 90
+        }
+      ],
+      "id": 153,
+      "type": "单选",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "行为偏差",
+      "question": "你有没有当天买当天卖的习惯？",
+      "dimension": "intraday_ratio",
+      "options": [
+        {
+          "label": "A",
+          "text": "天天做T+0",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "经常做",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "偶尔做",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "几乎不做",
+          "score": 75
+        },
+        {
+          "label": "E",
+          "text": "完全不做",
+          "score": 95
+        }
+      ],
+      "id": 154,
+      "type": "单选",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 50,
+        "D": 75,
+        "E": 95
+      }
+    },
+    {
+      "category": "风险偏好",
+      "question": "你愿意持仓过夜吗？",
+      "dimension": "overnight_ratio",
+      "options": [
+        {
+          "label": "A",
+          "text": "绝不隔夜，收盘前全卖",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "偶尔持仓过夜",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "看情况",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候持仓过夜",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "总是隔夜，很少当天卖",
+          "score": 90
+        }
+      ],
+      "id": 155,
+      "type": "单选",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "风险偏好",
+      "question": "一支股票连续跌了3天，你会？",
+      "dimension": "bottom_fish",
+      "options": [
+        {
+          "label": "A",
+          "text": "越跌越怕，绝不碰",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "观望不动",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "看情况再说",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "可能会小仓位抄底",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "越跌越买，机会来了",
+          "score": 90
+        }
+      ],
+      "id": 156,
+      "type": "单选",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "风险偏好",
+      "question": "你更倾向于追涨还是抄底？",
+      "dimension": "bottom_fish",
+      "options": [
+        {
+          "label": "A",
+          "text": "只追涨，绝不抄底",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "偏向追涨",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "都差不多",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "偏向抄底",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "只抄底，绝不追涨",
+          "score": 90
+        }
+      ],
+      "id": 157,
+      "type": "单选",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "交易纪律",
+      "question": "你多久换一次持仓的股票？",
+      "dimension": "switch_rate",
+      "options": [
+        {
+          "label": "A",
+          "text": "几乎每天都在换",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "每周换几次",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "每月换几次",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "偶尔换",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "很少换，长期持有",
+          "score": 90
+        }
+      ],
+      "id": 158,
+      "type": "单选",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "交易纪律",
+      "question": "你一个月大概换多少只不同的股票？",
+      "dimension": "switch_rate",
+      "options": [
+        {
+          "label": "A",
+          "text": "10只以上",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "5-10只",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "3-5只",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "1-2只",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "几乎不换",
+          "score": 90
+        }
+      ],
+      "id": 159,
+      "type": "单选",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "交易纪律",
+      "question": "你的股票赚了10%，你会？",
+      "dimension": "take_profit",
+      "options": [
+        {
+          "label": "A",
+          "text": "赶紧卖，落袋为安",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "先卖一半锁利",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "看情况再决定",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "继续持有等更大利润",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "趋势不变就不卖",
+          "score": 90
+        }
+      ],
+      "id": 160,
+      "type": "单选",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "交易纪律",
+      "question": "你设止盈线吗？",
+      "dimension": "take_profit",
+      "options": [
+        {
+          "label": "A",
+          "text": "不设，赚了就跑",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "大概有个目标",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "有时设有时不设",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "基本都设",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格设止盈，到价就卖",
+          "score": 90
+        }
+      ],
+      "id": 161,
+      "type": "单选",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "风险偏好",
+      "question": "你有完整的风控规则吗？（单票上限、止损线、仓位控制等）",
+      "dimension": "risk_control",
+      "options": [
+        {
+          "label": "A",
+          "text": "完全没有",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "有想法但不执行",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "偶尔执行",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "大部分时候执行",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格执行，有完整体系",
+          "score": 90
+        }
+      ],
+      "id": 162,
+      "type": "单选",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "风险偏好",
+      "question": "你的单只股票仓位最高会到多少？",
+      "dimension": "risk_control",
+      "options": [
+        {
+          "label": "A",
+          "text": "经常满仓单票",
+          "score": 10
+        },
+        {
+          "label": "B",
+          "text": "偶尔重仓到50%以上",
+          "score": 30
+        },
+        {
+          "label": "C",
+          "text": "最多30-40%",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "控制在20%以内",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "严格不超过10%",
+          "score": 90
+        }
+      ],
+      "id": 163,
+      "type": "单选",
+      "score_map": {
+        "A": 10,
+        "B": 30,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "情绪控制",
+      "question": "你连续盈利3天后，通常会？",
+      "dimension": "profit_behavior",
+      "options": [
+        {
+          "label": "A",
+          "text": "赶紧收手，怕回吐",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "减仓保守",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "维持现状",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "加大仓位，乘胜追击",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "信心爆棚，满仓干",
+          "score": 90
+        }
+      ],
+      "id": 164,
+      "type": "单选",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "情绪控制",
+      "question": "赚了一大笔后，你的下一单通常会？",
+      "dimension": "profit_behavior",
+      "options": [
+        {
+          "label": "A",
+          "text": "先休息冷静一下",
+          "score": 85
+        },
+        {
+          "label": "B",
+          "text": "正常操作",
+          "score": 65
+        },
+        {
+          "label": "C",
+          "text": "没什么变化",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "胆子变大了",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "直接梭哈",
+          "score": 10
+        }
+      ],
+      "id": 165,
+      "type": "单选",
+      "score_map": {
+        "A": 85,
+        "B": 65,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "category": "情绪控制",
+      "question": "你亏了一大笔后，下一单通常会？",
+      "dimension": "loss_behavior",
+      "options": [
+        {
+          "label": "A",
+          "text": "果断止损，先休息",
+          "score": 85
+        },
+        {
+          "label": "B",
+          "text": "减仓观察",
+          "score": 65
+        },
+        {
+          "label": "C",
+          "text": "没什么变化",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "想扳回来，加大仓位",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "报复性交易，必须赚回来",
+          "score": 10
+        }
+      ],
+      "id": 166,
+      "type": "单选",
+      "score_map": {
+        "A": 85,
+        "B": 65,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "category": "情绪控制",
+      "question": "连续亏损后你会怎么做？",
+      "dimension": "loss_behavior",
+      "options": [
+        {
+          "label": "A",
+          "text": "立刻停手，反思总结",
+          "score": 90
+        },
+        {
+          "label": "B",
+          "text": "减少仓位继续",
+          "score": 70
+        },
+        {
+          "label": "C",
+          "text": "维持原样",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "加大仓位想回本",
+          "score": 30
+        },
+        {
+          "label": "E",
+          "text": "疯狂操作，越亏越买",
+          "score": 10
+        }
+      ],
+      "id": 167,
+      "type": "单选",
+      "score_map": {
+        "A": 90,
+        "B": 70,
+        "C": 50,
+        "D": 30,
+        "E": 10
+      }
+    },
+    {
+      "category": "综合",
+      "question": "你最近一个月的胜率和之前比怎么样？",
+      "dimension": "win_rate_trend",
+      "options": [
+        {
+          "label": "A",
+          "text": "明显下降，越做越差",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "略有下降",
+          "score": 35
+        },
+        {
+          "label": "C",
+          "text": "差不多",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "略有提升",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "明显提升，越做越好",
+          "score": 90
+        }
+      ],
+      "id": 168,
+      "type": "单选",
+      "score_map": {
+        "A": 15,
+        "B": 35,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    },
+    {
+      "category": "综合",
+      "question": "你觉得自己的交易水平在进步吗？",
+      "dimension": "win_rate_trend",
+      "options": [
+        {
+          "label": "A",
+          "text": "在退步",
+          "score": 15
+        },
+        {
+          "label": "B",
+          "text": "没什么变化",
+          "score": 40
+        },
+        {
+          "label": "C",
+          "text": "偶尔进步偶尔退步",
+          "score": 50
+        },
+        {
+          "label": "D",
+          "text": "在进步",
+          "score": 70
+        },
+        {
+          "label": "E",
+          "text": "进步很大",
+          "score": 90
+        }
+      ],
+      "id": 169,
+      "type": "单选",
+      "score_map": {
+        "A": 15,
+        "B": 40,
+        "C": 50,
+        "D": 70,
+        "E": 90
+      }
+    }
+  ]
+}
