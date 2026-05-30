@@ -279,7 +279,7 @@ def _generate_demo_stock_list():
 
 def fetch_daily(symbol, start="2024-01-01", end=None, use_cache=True):
     """
-    获取日线数据，优先缓存 → akshare → demo 降级
+    获取日线数据，优先缓存 → akshare → 失败返回 None
 
     Args:
         symbol: 股票代码，如 "600519"
@@ -288,7 +288,7 @@ def fetch_daily(symbol, start="2024-01-01", end=None, use_cache=True):
         use_cache: 是否使用缓存
 
     Returns:
-        DataFrame[date, open, high, low, close, volume, amount, symbol]
+        DataFrame[date, open, high, low, close, volume, amount, symbol] 或 None（失败时）
     """
     start_fmt = start.replace("-", "")
     end_fmt = end.replace("-", "") if end else datetime.now().strftime("%Y%m%d")
@@ -310,9 +310,9 @@ def fetch_daily(symbol, start="2024-01-01", end=None, use_cache=True):
             _append_cache(symbol, df)
             return df
 
-    # 3. Demo 降级
-    print(f"  {C.YELLOW}⚠ 使用模拟数据: {symbol}{C.RESET}")
-    return _generate_demo_daily(symbol)
+    # 3. 失败
+    print(f"  {C.RED}✗ 获取 {symbol} 行情失败（网络不可用或 akshare 未安装）{C.RESET}")
+    return None
 
 
 def fetch_realtime(symbols):
@@ -328,8 +328,8 @@ def fetch_index(symbol="000001", start="2024-01-01", end=None):
         if df is not None and not df.empty:
             return df
 
-    print(f"  {C.YELLOW}⚠ 使用模拟指数数据{C.RESET}")
-    return _generate_demo_index()
+    print(f"  {C.RED}✗ 获取指数数据失败{C.RESET}")
+    return None
 
 
 def fetch_stock_list():
@@ -339,8 +339,8 @@ def fetch_stock_list():
         if stocks:
             return stocks
 
-    print(f"  {C.YELLOW}⚠ 使用模拟股票列表{C.RESET}")
-    return _generate_demo_stock_list()
+    print(f"  {C.RED}✗ 获取股票列表失败（网络不可用或 akshare 未安装）{C.RESET}")
+    return []
 
 
 def fetch_financial(symbol):
@@ -383,8 +383,9 @@ def main():
 
     if args.cmd == "fetch":
         df = fetch_daily(args.symbol, args.start, args.end)
-        print(f"  获取 {args.symbol}: {len(df)} 条")
-        print(df.tail(10).to_string(index=False))
+        if df is not None:
+            print(f"  获取 {args.symbol}: {len(df)} 条")
+            print(df.tail(10).to_string(index=False))
     elif args.cmd == "realtime":
         syms = [s.strip() for s in args.symbols.split(",")]
         data = fetch_realtime(syms)
@@ -392,8 +393,9 @@ def main():
             print(f"  {sym} {info['name']}: ¥{info['price']} ({info['change_pct']:+.2f}%)")
     elif args.cmd == "index":
         df = fetch_index()
-        print(f"  上证指数: {len(df)} 条")
-        print(df.tail(10).to_string(index=False))
+        if df is not None:
+            print(f"  上证指数: {len(df)} 条")
+            print(df.tail(10).to_string(index=False))
     elif args.cmd == "stocks":
         stocks = fetch_stock_list()
         print(f"  共 {len(stocks)} 只股票")

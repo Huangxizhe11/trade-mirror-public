@@ -483,7 +483,11 @@ def cmd_backtest(strategy_path=None, template=None, master=None,
             sym_list = ["600519", "000858", "601318", "600036", "300750"]
         data = {}
         for sym in sym_list:
-            data[sym] = fetch_daily(sym, start, end)
+            df = fetch_daily(sym, start, end)
+            if df is None:
+                print(f"  {C.RED}✗ 获取 {sym} 数据失败，无法回测{C.RESET}")
+                return
+            data[sym] = df
         benchmark = fetch_index("000001", start, end)
         engine = BacktestEngine(strategy, cash, sym_list)
         result = engine.run(data, benchmark)
