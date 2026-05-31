@@ -2,28 +2,46 @@
 
 > 腾讯云黑客松 · AI 智能体争霸赛 — Agent 赛道提交物
 
+[![CI](https://github.com/trade-mirror/trade-mirror/actions/workflows/ci.yml/badge.svg)](https://github.com/trade-mirror/trade-mirror/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/trade-mirror/trade-mirror)](https://github.com/trade-mirror/trade-mirror/releases/latest)
+[![SkillHub](https://img.shields.io/badge/SkillHub-install-blue)](https://www.skillhub.cn/skills/trade-mirror)
+[![Python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 ---
 
 ## 一句话
 
 **不是帮你赚钱的 AI，是帮你认识自己的 AI。** 24 维画像 × 27 位大师 × 选股 × 策略定制 × 回测验证。
 
+**[产品介绍页](product.html)** · **[使用指南](user_guide.html)** · **[架构文档](ARCHITECTURE.md)**
+
 ---
 
 ## 快速开始（3 步）
 
-### 前置条件
-- Python 3.8+
-- WorkBuddy 已安装
-- `pip install akshare pandas`（行情数据，可选）
+### 安装方式
 
-### 第 1 步：安装 Skill
+**方式一：SkillHub 安装（推荐）**
+```bash
+skillhub install trade-mirror
+```
+
+**方式二：手动安装**
+
+前置条件：Python 3.8+ · WorkBuddy 已安装 · `pip install akshare pandas`
 
 **Windows**：找到 `%USERPROFILE%\.workbuddy\skills\`（文件管理器地址栏直接粘贴这个路径），把 trade-mirror 文件夹放进去
 
-**Mac**：
+**Mac/Linux**：
 ```bash
 unzip trade-mirror-agent.zip -d ~/.workbuddy/skills/
+```
+
+**方式三：Docker**
+```bash
+docker build -t trade-mirror .
+docker run -it trade-mirror
 ```
 
 ### 第 2 步：一键跑通验证
@@ -83,6 +101,44 @@ python3 trade_mirror.py backtest strategy.json --start 2024-01-01
 | 11 | 选股筛选 | 技术指标 + 基本面 + 大师风格三维筛选 |
 | 12 | 策略定制 | 模板改参 / 大师克隆 / 画像匹配 三种模式 |
 | 13 | 回测验证 | 真实行情回测，收益/夏普/最大回撤/胜率 |
+
+---
+
+## 发布与部署
+
+### SkillHub 发布
+
+TradeMirror 已上架 [SkillHub](https://www.skillhub.cn/skills/trade-mirror) 技能社区。
+
+```bash
+# 安装
+skillhub install trade-mirror
+
+# 更新
+skillhub update trade-mirror
+```
+
+### GitHub Release
+
+每次版本发布自动构建：
+- **Release Archive**：`trade-mirror-agent-v{version}.zip`
+- **Docker Image**：`ghcr.io/trade-mirror/trade-mirror:{version}`
+
+```bash
+# 拉取最新 Docker 镜像
+docker pull ghcr.io/trade-mirror/trade-mirror:latest
+
+# 运行 demo
+docker run --rm ghcr.io/trade-mirror/trade-mirror:latest
+
+# 持久化运行
+docker-compose up -d
+```
+
+### CI/CD 流水线
+
+- **CI**（每次 push/PR）：Lint + 多版本 Python 测试 + Demo 流水线验证 + Docker 构建
+- **Release**（每次 tag）：自动创建 GitHub Release + 构建 Docker 镜像 + 准备 SkillHub 发布
 
 ---
 

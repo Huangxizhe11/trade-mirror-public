@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeMirror — AI 个人交易教练</title>
+<meta name="description" content="不是帮你赚钱的 AI，是帮你认识自己的 AI。24 维画像 × 27 位大师 × 选股 × 策略 × 回测。">
+<meta property="og:title" content="TradeMirror — AI 个人交易教练">
+<meta property="og:description" content="24 维数据驱动交易人格画像引擎，帮你认识自己的交易风格">
+<meta property="og:type" content="website">
+<style>
+:root {
+  --blue: #185FA5;
+  --blue-light: #E6F1FB;
+  --green: #34c759;
+  --green-light: #EAF3DE;
+  --orange: #ff9500;
+  --orange-light: #FAEEDA;
+  --red: #ff3b30;
+  --red-light: #FCEBEB;
+  --bg: #f8f9fb;
+  --card: #fff;
+  --text: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --border: #e5e5ea;
+  --radius: 16px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* ── Navigation ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+nav .container {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-logo { font-size: 18px; font-weight: 700; color: var(--blue); text-decoration: none; }
+.nav-logo span { color: var(--text-secondary); font-weight: 400; font-size: 13px; margin-left: 8px; }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a { font-size: 14px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--blue); }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 24px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: all 0.2s; cursor: pointer; border: none;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: #145691; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(24,95,165,0.3); }
+.btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+
+/* ── Hero ── */
+.hero {
+  padding: 120px 0 80px;
+  text-align: center;
+  background: linear-gradient(180deg, #f0f5ff 0%, var(--bg) 100%);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 16px; border-radius: 20px;
+  background: var(--blue-light); color: var(--blue);
+  font-size: 13px; font-weight: 500; margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800; line-height: 1.2;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--blue) 0%, #6366f1 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--text-secondary);
+  max-width: 600px; margin: 0 auto 32px;
+}
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero-stats {
+  display: flex; justify-content: center; gap: 48px;
+  margin-top: 48px; padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.hero-stat { text-align: center; }
+.hero-stat-num { font-size: 28px; font-weight: 700; color: var(--blue); }
+.hero-stat-label { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+/* ── Features ── */
+.features { padding: 80px 0; }
+.section-title {
+  text-align: center; margin-bottom: 48px;
+}
+.section-title h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.section-title p { font-size: 15px; color: var(--text-secondary); }
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.feature-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  border-color: var(--blue);
+}
+.feature-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 16px;
+}
+.feature-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.feature-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+.icon-blue { background: var(--blue-light); }
+.icon-green { background: var(--green-light); }
+.icon-orange { background: var(--orange-light); }
+.icon-red { background: var(--red-light); }
+
+/* ── How it works ── */
+.how-it-works { padding: 80px 0; background: #fff; }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px; margin-top: 40px;
+}
+.step { text-align: center; }
+.step-num {
+  width: 48px; height: 48px; margin: 0 auto 16px;
+  border-radius: 50%; background: var(--blue);
+  color: #fff; font-size: 20px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.step h3 { font-size: 16px; margin-bottom: 8px; }
+.step p { font-size: 13px; color: var(--text-secondary); }
+
+/* ── Architecture ── */
+.architecture { padding: 80px 0; }
+.arch-visual {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 40px;
+  border: 1px solid var(--border);
+  max-width: 700px; margin: 0 auto;
+}
+.arch-layer {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 20px; margin: 8px 0;
+  border-radius: 10px; font-size: 14px;
+  transition: transform 0.2s;
+}
+.arch-layer:hover { transform: scale(1.02); }
+.arch-layer-name { font-weight: 600; min-width: 80px; }
+.arch-layer-desc { color: var(--text-secondary); font-size: 13px; }
+.arch-arrow {
+  text-align: center; color: var(--border); font-size: 20px;
+  margin: 4px 0;
+}
+
+/* ── Masters ── */
+.masters { padding: 80px 0; background: #fff; }
+.master-scroll {
+  display: flex; gap: 16px; overflow-x: auto;
+  padding: 20px 0; scrollbar-width: thin;
+}
+.master-card {
+  min-width: 200px; padding: 20px;
+  background: var(--bg); border-radius: var(--radius);
+  text-align: center; flex-shrink: 0;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.master-card:hover { border-color: var(--blue); background: var(--blue-light); }
+.master-avatar {
+  width: 56px; height: 56px; margin: 0 auto 12px;
+  border-radius: 50%; background: var(--blue-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.master-card h4 { font-size: 14px; margin-bottom: 4px; }
+.master-card p { font-size: 12px; color: var(--text-secondary); }
+.master-tag {
+  display: inline-block; margin-top: 8px;
+  padding: 2px 10px; border-radius: 8px;
+  font-size: 11px; font-weight: 500;
+}
+
+/* ── Demo ── */
+.demo { padding: 80px 0; }
+.demo-terminal {
+  background: #1e1e2e; border-radius: var(--radius);
+  padding: 24px; max-width: 700px; margin: 0 auto;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 13px; line-height: 1.8;
+  color: #cdd6f4; overflow-x: auto;
+}
+.demo-line { margin: 2px 0; }
+.demo-prompt { color: #89b4fa; }
+.demo-cmd { color: #a6e3a1; }
+.demo-output { color: #bac2de; }
+.demo-highlight { color: #f9e2af; }
+.demo-dim { color: #585b70; }
+
+/* ── Privacy ── */
+.privacy { padding: 80px 0; background: #fff; }
+.privacy-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px; margin-top: 40px;
+}
+.privacy-card {
+  padding: 24px; border-radius: var(--radius);
+  border: 2px solid var(--border); text-align: center;
+  transition: all 0.3s;
+}
+.privacy-card:hover { transform: translateY(-2px); }
+.privacy-card.active { border-color: var(--blue); background: var(--blue-light); }
+.privacy-icon { font-size: 32px; margin-bottom: 12px; }
+.privacy-card h3 { font-size: 16px; margin-bottom: 8px; }
+.privacy-card p { font-size: 13px; color: var(--text-secondary); }
+
+/* ── CTA ── */
+.cta {
+  padding: 80px 0; text-align: center;
+  background: linear-gradient(135deg, var(--blue) 0%, #6366f1 100%);
+  color: #fff;
+}
+.cta h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+.cta p { font-size: 16px; opacity: 0.9; margin-bottom: 32px; }
+.btn-white {
+  background: #fff; color: var(--blue);
+  padding: 14px 32px; font-size: 16px;
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.btn-ghost {
+  background: transparent; color: #fff;
+  border: 2px solid rgba(255,255,255,0.4);
+  padding: 12px 28px; font-size: 15px;
+  margin-left: 12px;
+}
+.btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+/* ── Footer ── */
+footer {
+  padding: 40px 0; text-align: center;
+  border-top: 1px solid var(--border);
+}
+footer p { font-size: 13px; color: var(--text-secondary); }
+footer a { color: var(--blue); text-decoration: none; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .nav-links a:not(.btn) { display: none; }
+  .hero-stats { flex-direction: column; gap: 20px; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .btn-ghost { margin-left: 0; margin-top: 12px; }
+  .master-scroll { padding: 10px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo">TradeMirror<span>AI 个人交易教练</span></a>
+    <div class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#how-it-works">使用方法</a>
+      <a href="#masters">大师库</a>
+      <a href="#privacy">隐私</a>
+      <a href="#download" class="btn btn-primary" style="padding:8px 20px;font-size:13px">下载安装</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-badge">腾讯云黑客松 · AI Agent 赛道</div>
+    <h1>不是帮你赚钱的 AI<br>是帮你认识自己的 AI</h1>
+    <p>24 维数据驱动交易人格画像引擎。从你的交割单中"长出"你的交易人格，然后告诉你——你跟巴菲特差在哪。</p>
+    <div class="hero-actions">
+      <a href="#download" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v10M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        下载安装包
+      </a>
+      <a href="#demo" class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2l10 6-10 6V2z" fill="currentColor"/></svg>
+        看看 Demo
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">24</div>
+        <div class="hero-stat-label">交易人格维度</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">27</div>
+        <div class="hero-stat-label">投资大师库</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">13</div>
+        <div class="hero-stat-label">核心功能引擎</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">每日自动任务</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-title">
+      <h2>核心功能</h2>
+      <p>一个 Agent，13 个引擎，从画像"长出来"的全部功能</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon icon-blue">🧬</div>
+        <h3>24 维人格画像</h3>
+        <p>从你的交易数据中自动提取 24 个维度——追涨倾向、止损执行率、持仓周期、情绪波动、知行合一度……构建你的交易人格。不是问卷自评，是数据说话。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-green">⚔️</div>
+        <h3>27 位大师对标</h3>
+        <p>巴菲特、徐翔、索罗斯、炒股养家……27 位投资大师的交易风格量化建模。告诉你在哪些维度接近大师，哪些维度差距最大，差距具体在哪。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-orange">📈</div>
+        <h3>每日停手信号</h3>
+        <p>结合当日市场风格和你的 24 维画像，判断今天适不适合你的交易风格。退潮期追涨型胜率仅 18%？Agent 直接告诉你：今天休息。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-red">🔮</div>
+        <h3>知行偏差检测</h3>
+        <p>你说"我不追高"，但交割单显示追了 43 次涨停。你说"我自己研究"，但 60% 交易是群推荐买入。Agent 帮你照出说的和做的之间的差距。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-blue">📉</div>
+        <h3>回撤行为分析</h3>
+        <p>你的恐慌阈值在哪？亏多少开始做出非理性决策？回撤时你的典型行为模式是什么？数据告诉你答案，而不是感觉。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-green">🎯</div>
+        <h3>大师教练模式</h3>
+        <p>"让巴菲特教我"——Agent 切换到巴菲特的人格，用他的哲学、他的语录、他的风格来教你。也可以换徐翔、换索罗斯，每位大师风格截然不同。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-orange">📊</div>
+        <h3>选股 + 策略 + 回测</h3>
+        <p>按大师风格选股、克隆大师策略、画像匹配推荐策略，然后用真实行情回测验证。选股 → 策略 → 回测，一步到位。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-red">🪞</div>
+        <h3>镜子人（AI 分身）</h3>
+        <p>从你的画像中自动构建你的 AI 交易分身。它和你看同样的行情、读同样的新闻，但按你的交易习惯做决策。每天盘后对比：镜子人 vs 你。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-blue">🛡️</div>
+        <h3>三级隐私保护</h3>
+        <p>本地模式：数据不出电脑。云端模式：上传前自动脱敏。社区模式：完全匿名参与排行。你的数据，你说了算。随时可切换。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <div class="section-title">
+      <h2>3 步开始</h2>
+      <p>从安装到看到你的交易人格画像，只需要 3 分钟</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>安装 Skill</h3>
+        <p>下载解压到<br><code>~/.workbuddy/skills/</code><br>WorkBuddy 自动识别</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>导入数据</h3>
+        <p>拖入券商交割单 CSV/Excel<br>或截图、或口述<br>Agent 自动解析</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>看到画像</h3>
+        <p>24 维画像自动生成<br>大师对标、停手信号<br>一切从画像"长出来"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Architecture -->
+<section class="architecture" id="architecture">
+  <div class="container">
+    <div class="section-title">
+      <h2>五层架构</h2>
+      <p>数据层是唯一真相源，所有功能从画像"长出来"</p>
+    </div>
+    <div class="arch-visual">
+      <div class="arch-layer" style="background:#E6F1FB">
+        <span class="arch-layer-name">📱 应用层</span>
+        <span class="arch-layer-desc">SKILL.md 意图路由 + 自动化调度</span>
+      </div>
+      <div class="arch-arrow">↕</div>
+      <div class="arch-layer" style="background:#EAF3DE">
+        <span class="arch-layer-name">⚙️ 功能层</span>
+        <span class="arch-layer-desc">画像 · 市场 · 大师 · 回撤 · 问卷 · 选股 · 策略 · 回测</span>
+      </div>
+      <div class="arch-arrow">↕</div>
+      <div class="arch-layer" style="background:#FAEEDA">
+        <span class="arch-layer-name">🔄 处理层</span>
+        <span class="arch-layer-desc">交割单解析 · 自动同步 · 大师对标 · 教练模式</span>
+      </div>
+      <div class="arch-arrow">↕</div>
+      <div class="arch-layer" style="background:#FCEBEB">
+        <span class="arch-layer-name">👤 档案层</span>
+        <span class="arch-layer-desc">大师档案 · 镜子人档案 · 24 维画像 · 段位标签</span>
+      </div>
+      <div class="arch-arrow">↕</div>
+      <div class="arch-layer" style="background:#f5f5f7">
+        <span class="arch-layer-name">💾 数据层</span>
+        <span class="arch-layer-desc">交割单 · 行情 · 大师库 · 题库 · 用户设置</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Masters -->
+<section class="masters" id="masters">
+  <div class="container">
+    <div class="section-title">
+      <h2>27 位大师库</h2>
+      <p>每位大师都有独立的交易策略模型和数字人 Agent</p>
+    </div>
+    <div class="master-scroll">
+      <div class="master-card">
+        <div class="master-avatar">🎩</div>
+        <h4>巴菲特</h4>
+        <p>价值投资 · 长线持有</p>
+        <span class="master-tag" style="background:#EAF3DE;color:#3B6D11">contrarian</span>
+      </div>
+      <div class="master-card">
+        <div class="master-avatar">🦅</div>
+        <h4>索罗斯</h4>
+        <p>反身性 · 宏观对冲</p>
+        <span class="master-tag" style="background:#FAEEDA;color:#854F0B">momentum</span>
+      </div>
+      <div class="master-card">
+        <div class="master-avatar">🐉</div>
+        <h4>徐翔</h4>
+        <p>涨停板战法 · 短线龙头</p>
+        <span class="master-tag" style="background:#FCEBEB;color:#A32D2D">momentum</span>
+      </div>
+      <div class="master-card">
+        <div class="master-avatar">🏠</div>
+        <h4>炒股养家</h4>
+        <p>情绪周期 · 龙头战法</p>
+        <span class="master-tag" style="background:#FCEBEB;color:#A32D2D">momentum</span>
+      </div>
+      <div class="master-card">
+        <div class="master-avatar">📐</div>
+        <h4>格雷厄姆</h4>
+        <p>安全边际 · 价值投资之父</p>
+        <span class="master-tag" style="background:#EAF3DE;color:#3B6D11">contrarian</span>
+      </div>
+      <div class="master-card">
+        <div class="master-avatar">🌊</div>
+        <h4>利弗莫尔</h4>
+        <p>趋势交易 · 投机之王</p>
+        <span class="master-tag" style="background:#FAEEDA;color:#854F0B">momentum</span>
+      </div>
+      <div class="master-card">
+        <div class="master-avatar">🧠</div>
+        <h4>彼得林奇</h4>
+        <p>成长股 · 十倍股猎手</p>
+        <span class="master-tag" style="background:#E6F1FB;color:#185FA5">growth</span>
+      </div>
+      <div class="master-card">
+        <div class="master-avatar">⚡</div>
+        <h4>西蒙斯</h4>
+        <p>量化交易 · 量化之王</p>
+        <span class="master-tag" style="background:#f5f5f7;color:#333">quant</span>
+      </div>
+      <div class="master-card">
+        <div class="master-avatar">🪞</div>
+        <h4>镜子人</h4>
+        <p>你的 AI 交易分身</p>
+        <span class="master-tag" style="background:#E6F1FB;color:#185FA5">mirror</span>
+      </div>
+      <div class="master-card" style="min-width:160px;display:flex;align-items:center;justify-content:center">
+        <div>
+          <div style="font-size:28px;margin-bottom:8px">+18</div>
+          <p style="font-size:13px;color:var(--text-secondary)">更多大师…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Demo -->
+<section class="demo" id="demo">
+  <div class="container">
+    <div class="section-title">
+      <h2>看看效果</h2>
+      <p>一行命令跑通完整流水线</p>
+    </div>
+    <div class="demo-terminal">
+      <div class="demo-line"><span class="demo-dim"># 安装</span></div>
+      <div class="demo-line"><span class="demo-prompt">$</span> <span class="demo-cmd">unzip trade-mirror-agent.zip -d ~/.workbuddy/skills/</span></div>
+      <div class="demo-line"><span class="demo-prompt">$</span> <span class="demo-cmd">cd ~/.workbuddy/skills/trade-mirror/scripts</span></div>
+      <div class="demo-line">&nbsp;</div>
+      <div class="demo-line"><span class="demo-dim"># 一键跑通验证（demo 数据）</span></div>
+      <div class="demo-line"><span class="demo-prompt">$</span> <span class="demo-cmd">python3 run_pipeline.py --mode demo</span></div>
+      <div class="demo-line">&nbsp;</div>
+      <div class="demo-line"><span class="demo-highlight">━━━ Step 1/5: 生成 24 维画像 ━━━</span></div>
+      <div class="demo-line"><span class="demo-output">  ✅ 追涨倾向: 93/100 ← 极高</span></div>
+      <div class="demo-line"><span class="demo-output">  ✅ 止损执行率: 42/100 ← 需改进</span></div>
+      <div class="demo-line"><span class="demo-output">  ✅ 持仓周期: 短线 (3.2天均值)</span></div>
+      <div class="demo-line"><span class="demo-output">  ... (共 24 维)</span></div>
+      <div class="demo-line">&nbsp;</div>
+      <div class="demo-line"><span class="demo-highlight">━━━ Step 2/5: 市场风格匹配 ━━━</span></div>
+      <div class="demo-line"><span class="demo-output">  📈 今日市场: 退潮期</span></div>
+      <div class="demo-line"><span class="demo-output">  🚨 停手信号: ⚠️ 建议休息（你的风格在退潮期胜率 18%）</span></div>
+      <div class="demo-line">&nbsp;</div>
+      <div class="demo-line"><span class="demo-highlight">━━━ Step 3/5: 27 位大师对标 ━━━</span></div>
+      <div class="demo-line"><span class="demo-output">  🥇 最匹配: 炒股养家 (相似度 72%)</span></div>
+      <div class="demo-line"><span class="demo-output">  🥈 次匹配: 徐翔 (相似度 68%)</span></div>
+      <div class="demo-line"><span class="demo-output">  ⚔️ 差距最大: 巴菲特 (相似度 23%)</span></div>
+      <div class="demo-line">&nbsp;</div>
+      <div class="demo-line"><span class="demo-highlight">━━━ Step 4/5: 回撤行为分析 ━━━</span></div>
+      <div class="demo-line"><span class="demo-output">  📉 恐慌阈值: -5.2%</span></div>
+      <div class="demo-line"><span class="demo-output">  📉 回撤后行为: 加仓摊薄 (危险模式)</span></div>
+      <div class="demo-line">&nbsp;</div>
+      <div class="demo-line"><span class="demo-highlight">━━━ Step 5/5: 生成综合报告 ━━━</span></div>
+      <div class="demo-line"><span class="demo-output">  📄 reports/profile_report.html</span></div>
+      <div class="demo-line"><span class="demo-output">  📄 reports/master_benchmark.html</span></div>
+      <div class="demo-line"><span class="demo-output">  📄 reports/market_dashboard.html</span></div>
+      <div class="demo-line">&nbsp;</div>
+      <div class="demo-line"><span class="demo-dim"># 在 WorkBuddy 中使用</span></div>
+      <div class="demo-line"><span class="demo-prompt">></span> <span class="demo-highlight">帮我复盘今天的交易</span></div>
+      <div class="demo-line"><span class="demo-prompt">></span> <span class="demo-highlight">我今天适合交易吗</span></div>
+      <div class="demo-line"><span class="demo-prompt">></span> <span class="demo-highlight">我跟巴菲特差在哪</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="privacy" id="privacy">
+  <div class="container">
+    <div class="section-title">
+      <h2>隐私保护</h2>
+      <p>三级隐私保护，你的数据你说了算</p>
+    </div>
+    <div class="privacy-cards">
+      <div class="privacy-card active">
+        <div class="privacy-icon">🟢</div>
+        <h3>本地模式</h3>
+        <p>所有数据只在你的电脑上<br>不上传任何地方<br>raw/ 文件夹永不自动上传</p>
+      </div>
+      <div class="privacy-card">
+        <div class="privacy-icon">🔵</div>
+        <h3>云端备份模式</h3>
+        <p>上传前自动脱敏<br>股票代码匿名化、金额模糊化<br>保留行为模式用于分析</p>
+      </div>
+      <div class="privacy-card">
+        <div class="privacy-icon">🟣</div>
+        <h3>社区模式</h3>
+        <p>完全匿名后参与排行榜<br>达标后可选择"蒸馏"<br>你的纪律变成 AI 分身</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="download">
+  <div class="container">
+    <h2>开始认识你自己</h2>
+    <p>下载安装包，3 分钟看到你的交易人格画像</p>
+    <a href="https://github.com/trade-mirror/trade-mirror/releases/latest" class="btn btn-white">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v10M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      下载最新版 v2.4.0
+    </a>
+    <a href="https://github.com/trade-mirror/trade-mirror" class="btn btn-ghost">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+    <p style="margin-top:24px;font-size:14px;opacity:0.8">
+      也可以通过 SkillHub 安装：<code style="background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:4px">skillhub install trade-mirror</code>
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>TradeMirror v2.4.0 · 腾讯云黑客松 · AI Agent 赛道</p>
+    <p style="margin-top:4px">仅供学习参考，不构成投资建议</p>
+    <p style="margin-top:8px">
+      <a href="https://github.com/trade-mirror/trade-mirror">GitHub</a> ·
+      <a href="user_guide.html">使用指南</a> ·
+      <a href="ARCHITECTURE.md">架构文档</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

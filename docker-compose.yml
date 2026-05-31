@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  trade-mirror:
+    build: .
+    container_name: trade-mirror
+    restart: unless-stopped
+    volumes:
+      # Persist user data
+      - trade-mirror-data:/root/TradeMirror
+      # Mount local trade data (optional)
+      # - ./your-trades:/app/data/custom
+    environment:
+      - TZ=Asia/Shanghai
+    stdin_open: true
+    tty: true
+
+  # Optional: run demo pipeline oneshot
+  demo:
+    build: .
+    container_name: trade-mirror-demo
+    profiles: ["demo"]
+    command: ["python3", "scripts/run_pipeline.py", "--mode", "demo"]
+    volumes:
+      - trade-mirror-data:/root/TradeMirror
+
+volumes:
+  trade-mirror-data:
+    driver: local

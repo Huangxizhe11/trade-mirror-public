@@ -1,0 +1,218 @@
+{
+  "slug": "trade-mirror",
+  "displayName": "TradeMirror — AI 个人交易教练",
+  "version": "2.4.0",
+  "summaryZh": "不是帮你赚钱的 AI，是帮你认识自己的 AI。24 维数据驱动交易人格画像引擎，支持多模态数据融合（交割单+聊天记录+问卷），5 个 Agent 自主视图（个性化复盘、市场风格匹配、高手对标、行为回测、停手信号）。内置选股筛选、策略定制、回测验证三大引擎，一步到位。",
+  "changelog": "v2.4.0 新增选股+策略+回测三大引擎；v2.3.0 新增自主Agent入口和大师数字人系统；v2.2.0 核心画像和大师对标引擎上线",
+  "iconUrl": "assets/icon.png",
+
+  "install_command": "skillhub install trade-mirror",
+
+  "manifest_version": "1.0",
+  "name": "trade-mirror",
+  "display_name": "TradeMirror — AI 个人交易教练",
+  "description": "不是帮你赚钱的 AI，是帮你认识自己的 AI。24 维数据驱动交易人格画像引擎，支持多模态数据融合（交割单+聊天记录+问卷），5 个 Agent 自主视图（个性化复盘、市场风格匹配、高手对标、行为回测、停手信号）。",
+  "short_description": "AI 交易复盘教练 — 24 维画像 × 27 位大师 × 选股 × 策略 × 回测",
+  "author": {
+    "name": "TradeMirror Team",
+    "email": "trademirror@outlook.com",
+    "url": "https://github.com/trade-mirror/trade-mirror"
+  },
+  "license": "MIT",
+  "homepage": "https://trade-mirror.github.io",
+  "repository": "https://github.com/trade-mirror/trade-mirror",
+  "icon": "assets/icon.png",
+  "banner": "assets/banner.png",
+  "category": "finance",
+  "tags": [
+    "交易复盘",
+    "人格画像",
+    "AI Agent",
+    "股票分析",
+    "大师对标",
+    "行为回测",
+    "停手信号",
+    "选股",
+    "策略回测",
+    "量化交易"
+  ],
+  "platform": {
+    "name": "WorkBuddy",
+    "min_version": "1.0.0"
+  },
+  "runtime": {
+    "language": "python",
+    "version": ">=3.8",
+    "entry_point": "SKILL.md"
+  },
+  "dependencies": {
+    "python": [
+      "schedule>=1.2.0",
+      "pandas>=1.5.0",
+      "akshare>=1.10.0"
+    ],
+    "skills": [
+      "WeStock Data",
+      "Stock Analysis",
+      "multi-search-engine",
+      "QQ邮箱",
+      "腾讯问卷",
+      "腾讯文档",
+      "微云",
+      "乐享知识库",
+      "data-anonymizer"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "profile_engine",
+      "name": "24 维人格画像",
+      "description": "从交易数据中提取 24 个维度，构建交易人格画像",
+      "trigger_words": ["画像", "交易风格", "交易人格", "我的风格"]
+    },
+    {
+      "id": "market_matcher",
+      "name": "市场风格匹配 + 停手信号",
+      "description": "每日判断 6 种市场风格，结合画像给出停手建议",
+      "trigger_words": ["今天适合交易吗", "停手", "市场风格"]
+    },
+    {
+      "id": "master_benchmark",
+      "name": "27 位大师对标",
+      "description": "与 27 位投资大师进行场景级对比分析",
+      "trigger_words": ["跟巴菲特差在哪", "大师对标", "高手对比"]
+    },
+    {
+      "id": "master_coach",
+      "name": "大师教练模式",
+      "description": "让巴菲特/徐翔/索罗斯等大师亲自教你",
+      "trigger_words": ["让巴菲特教我", "大师教练", "切换到"]
+    },
+    {
+      "id": "drawdown_analyzer",
+      "name": "回撤行为分析",
+      "description": "分析你的恐慌阈值和回撤行为模式",
+      "trigger_words": ["回撤分析", "恐慌阈值", "最大回撤"]
+    },
+    {
+      "id": "survey_engine",
+      "name": "智能问卷",
+      "description": "169 题库储备，数据已覆盖自动跳过",
+      "trigger_words": ["问卷", "测评", "交易人格测试"]
+    },
+    {
+      "id": "stock_screener",
+      "name": "选股筛选",
+      "description": "技术指标 + 基本面 + 大师风格三维筛选",
+      "trigger_words": ["选股", "筛选股票", "推荐股票"]
+    },
+    {
+      "id": "strategy_engine",
+      "name": "策略定制",
+      "description": "模板改参 / 大师克隆 / 画像匹配三种模式",
+      "trigger_words": ["策略", "交易策略", "大师策略"]
+    },
+    {
+      "id": "backtest_engine",
+      "name": "回测验证",
+      "description": "真实行情回测，收益/夏普/最大回撤/胜率",
+      "trigger_words": ["回测", "策略回测", "历史回测"]
+    },
+    {
+      "id": "morning_briefing",
+      "name": "每日晨报",
+      "description": "市场新闻 + 持仓动态 + 个性提醒 + 停手判断",
+      "trigger_words": ["晨报", "早报", "今日市场"]
+    },
+    {
+      "id": "performance_relativity",
+      "name": "相对表现评估",
+      "description": "vs 大盘 / vs 大师 / vs 镜子人 / vs 过去的你",
+      "trigger_words": ["评级", "表现", "相对评估"]
+    }
+  ],
+  "automation": [
+    {
+      "name": "每日晨报 + 停手判断",
+      "schedule": "0 8 * * 1-5",
+      "description": "每个工作日 08:30 自动推送晨报和停手信号"
+    },
+    {
+      "name": "午间市场快报",
+      "schedule": "30 11 * * 1-5",
+      "description": "每个工作日 11:30 推送上午市场概况"
+    },
+    {
+      "name": "收盘市场简报",
+      "schedule": "0 15 * * 1-5",
+      "description": "每个工作日 15:00 推送全天市场数据"
+    },
+    {
+      "name": "每日盘后复盘",
+      "schedule": "0 18 * * 1-5",
+      "description": "每个工作日 18:00 自动扫描邮件并复盘"
+    },
+    {
+      "name": "每月成长报告",
+      "schedule": "0 9 1 * *",
+      "description": "每月 1 日生成月度成长对比报告"
+    },
+    {
+      "name": "每周自动维护",
+      "schedule": "0 2 * * 0",
+      "description": "每周日清理旧报告、更新大师榜、备份数据"
+    }
+  ],
+  "screenshots": [
+    "assets/screenshots/profile_radar.png",
+    "assets/screenshots/master_benchmark.png",
+    "assets/screenshots/market_dashboard.png",
+    "assets/screenshots/morning_briefing.png"
+  ],
+  "install": {
+    "method": "skillhub",
+    "command": "skillhub install trade-mirror",
+    "alternative": {
+      "method": "copy",
+      "target": "~/.workbuddy/skills/trade-mirror",
+      "post_install": "cd scripts && python3 run_pipeline.py --mode demo"
+    }
+  },
+  "privacy": {
+    "data_collection": "optional",
+    "local_mode": true,
+    "anonymization": true,
+    "levels": ["local", "cloud_backup", "community"]
+  },
+  "changelog_detail": [
+    {
+      "version": "2.4.0",
+      "date": "2026-05-31",
+      "changes": [
+        "新增选股筛选引擎（技术/基本面/大师风格三维筛选）",
+        "新增策略定制引擎（模板/大师克隆/画像匹配三种模式）",
+        "新增回测验证引擎（真实行情回测）",
+        "整合选股 + 策略推荐，一步到位"
+      ]
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-05-15",
+      "changes": [
+        "新增自主 Agent 入口，内置 scheduler 定时任务",
+        "新增大师数字人模拟交易系统",
+        "新增相对表现七维评级"
+      ]
+    },
+    {
+      "version": "2.2.0",
+      "date": "2026-05-01",
+      "changes": [
+        "新增 24 维画像引擎",
+        "新增 27 位大师对标引擎",
+        "新增市场风格匹配 + 停手信号",
+        "新增智能问卷引擎"
+      ]
+    }
+  ]
+}
