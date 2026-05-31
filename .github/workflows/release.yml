@@ -1,0 +1,104 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run demo verification
+        run: |
+          cd scripts
+          python run_pipeline.py --mode demo
+
+      - name: Extract version from tag
+        id: version
+        run: echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+
+      - name: Create release archive
+        run: |
+          VERSION=${{ steps.version.outputs.VERSION }}
+          mkdir -p release
+          # Create zip excluding git/github/docker files
+          zip -r "release/trade-mirror-agent-v${VERSION}.zip" . \
+            -x ".git/*" ".github/*" "release/*" "*.md" \
+            -x "Dockerfile" "docker-compose.yml" ".gitignore" \
+            -x ".flake8"
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: false
+          tags: |
+            ghcr.io/${{ github.repository }}:${{ steps.version.outputs.VERSION }}
+            ghcr.io/${{ github.repository }}:latest
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "TradeMirror v${{ steps.version.outputs.VERSION }}"
+          body: |
+            ## TradeMirror v${{ steps.version.outputs.VERSION }}
+
+            ### 安装方式
+
+            **SkillHub 安装（推荐）：**
+            ```
+            skillhub install trade-mirror
+            ```
+
+            **手动安装：**
+            1. 下载 `trade-mirror-agent-v${{ steps.version.outputs.VERSION }}.zip`
+            2. 解压到 `~/.workbuddy/skills/`
+            3. 打开 WorkBuddy，说"帮我复盘"
+
+            **Docker：**
+            ```bash
+            docker pull ghcr.io/${{ github.repository }}:${{ steps.version.outputs.VERSION }}
+            docker run -it ghcr.io/${{ github.repository }}:${{ steps.version.outputs.VERSION }}
+            ```
+
+            ### 验证安装
+            ```bash
+            cd ~/.workbuddy/skills/trade-mirror/scripts
+            python3 run_pipeline.py --mode demo
+            ```
+          files: |
+            release/trade-mirror-agent-v${{ steps.version.outputs.VERSION }}.zip
+          draft: false
+          prerelease: false
+
+  skillhub-publish:
+    runs-on: ubuntu-latest
+    needs: release
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish to SkillHub
+        if: env.SKILLHUB_API_KEY != ''
+        env:
+          SKILLHUB_API_KEY: ${{ secrets.SKILLHUB_API_KEY }}
+        run: |
+          echo "Publishing to SkillHub..."
+          # SkillHub publish via API
+          # The actual publish is done manually via skillhub CLI or web dashboard
+          # This step prepares the metadata for reference
+          cat skillhub.json
+          echo "To publish: skillhub login --key \$SKILLHUB_API_KEY && skillhub publish"

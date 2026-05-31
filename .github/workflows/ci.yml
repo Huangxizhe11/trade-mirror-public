@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install flake8
+      - name: Lint with flake8
+        run: flake8 scripts/ --max-line-length=120 --ignore=E501,W503,E402
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+      - name: Verify imports
+        run: |
+          cd scripts
+          python -c "import config; print('config OK')"
+          python -c "import profile_engine; print('profile_engine OK')"
+          python -c "import market_matcher; print('market_matcher OK')"
+          python -c "import master_benchmark; print('master_benchmark OK')"
+          python -c "import drawdown_analyzer; print('drawdown_analyzer OK')"
+          python -c "import survey_engine; print('survey_engine OK')"
+          python -c "import stock_screener; print('stock_screener OK')"
+          python -c "import strategy_engine; print('strategy_engine OK')"
+          python -c "import backtest_engine; print('backtest_engine OK')"
+          python -c "import report_gen; print('report_gen OK')"
+      - name: Run demo pipeline
+        run: |
+          cd scripts
+          python run_pipeline.py --mode demo
+      - name: Verify output files
+        run: |
+          ls -la ~/TradeMirror/profiles/
+          ls -la ~/TradeMirror/reports/
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t trade-mirror:test .
+      - name: Run demo in container
+        run: docker run --rm trade-mirror:test
